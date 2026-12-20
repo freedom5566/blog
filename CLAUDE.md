@@ -24,7 +24,8 @@
 ```
 /
 ├─ content/
-│   └─ posts/*.md          文章（與框架無關）
+│   ├─ posts/*.md          文章（與框架無關）
+│   └─ pages/*.md          單頁內容（例如關於頁）
 ├─ docs/
 │   └─ ui/                 UI 參考資料與 mockup（不會被 build 進網站）
 ├─ public/
@@ -46,6 +47,8 @@
 ```
 
 `content/` 在 `src/` 之外，用 Astro content collections 的 `glob()` loader 讀取。
+
+單頁內容（例如關於頁）放在 `content/pages/`，一頁一個 `.md`，frontmatter 只放 `title` 與 `description`，同樣遵守「規則 > 文章」的精神；網址由 `src/pages/` 裡對應的路由檔決定。
 
 ## 規則
 

@@ -16,4 +16,14 @@ const posts = defineCollection({
 	}),
 });
 
-export const collections = { posts };
+const pages = defineCollection({
+	// 單頁內容（例如關於頁）放在 content/pages/，一頁一個 .md。
+	// frontmatter 沒有 `slug`，entry id 就是檔名（about.md → about）。
+	loader: glob({ base: './content/pages', pattern: '**/*.md' }),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+	}),
+});
+
+export const collections = { posts, pages };

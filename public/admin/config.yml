@@ -53,3 +53,22 @@ collections:
       - name: body
         label: 內文
         widget: richtext
+
+  # 單頁內容：每一頁對應 content/pages/ 裡固定的一個檔案，後台只能編輯，不能新增或刪除。
+  - name: pages
+    label: 頁面
+    format: yaml-frontmatter
+    files:
+      - name: about
+        label: 關於
+        file: content/pages/about.md
+        fields:
+          - name: title
+            label: 標題
+            widget: string
+          - name: description
+            label: 描述
+            widget: text
+          - name: body
+            label: 內文
+            widget: richtext
