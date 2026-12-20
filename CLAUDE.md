@@ -164,6 +164,6 @@
 - [x] 4. 文章搬到 `content/posts/`，改用 `glob()` loader
 - [x] 5. 加入 Vue integration
 - [ ] 6. 加入 Sveltia CMS（`public/admin/`）
-- [ ] 7. 建立 design token 與第一套 theme
+- [x] 7. 建立 design token 與第一套 theme
 - [ ] 8. SEO 基本設定
 - [ ] 9. 綁定自訂網域
