@@ -60,6 +60,7 @@
 
   /* 元件內的間距 */
   --control-size: 44px;            /* 按鈕、輸入框的高度（觸控目標） */
+  --icon-size: 20px;
   --nav-gap: 8px;
   --nav-link-padding: 10px 14px;
   --brand-padding: 10px 0;
