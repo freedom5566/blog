@@ -25,17 +25,21 @@
 /
 ├─ content/
 │   └─ posts/*.md          文章（與框架無關）
+├─ docs/
+│   └─ ui/                 UI 參考資料與 mockup（不會被 build 進網站）
 ├─ public/
 │   ├─ admin/              Sveltia CMS（index.html + config.yml）
 │   └─ images/             文章圖片
 ├─ src/
-│   ├─ layouts/            版型
+│   ├─ layouts/            版型（BaseLayout 是共用外框）
 │   ├─ components/         元件（.astro 與 .vue）
 │   ├─ pages/              路由
+│   ├─ theme.ts            目前使用的風格與是否載入特效
 │   └─ styles/
-│       ├─ tokens.css      design token（CSS variable）
+│       ├─ tokens.css      design token（與風格無關：字級、版面、間距、形狀）
+│       ├─ base.css        reset 與 body 基礎樣式
 │       ├─ prose.css       文章內文樣式（全域）
-│       └─ themes/*.css    每個風格一個檔
+│       └─ themes/*.css    每個風格一個檔（顏色、背景、陰影）
 ├─ astro.config.mjs
 ├─ wrangler.jsonc
 └─ CLAUDE.md
