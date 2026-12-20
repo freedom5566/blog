@@ -108,7 +108,7 @@
 - [x] 2. 部署到 Workers（`*.workers.dev`）
 - [x] 3. 推上 GitHub，接上 Workers Builds 自動部署
 - [x] 4. 文章搬到 `content/posts/`，改用 `glob()` loader
-- [ ] 5. 加入 Vue integration
+- [x] 5. 加入 Vue integration
 - [ ] 6. 加入 Sveltia CMS（`public/admin/`）
 - [ ] 7. 建立 design token 與第一套 theme
 - [ ] 8. SEO 基本設定

@@ -1,12 +1,13 @@
 // @ts-check
 
 import sitemap from '@astrojs/sitemap';
+import vue from '@astrojs/vue';
 import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://example.com',
-	integrations: [sitemap()],
+	integrations: [sitemap(), vue()],
 	fonts: [
 		{
 			provider: fontProviders.local(),
