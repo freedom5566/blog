@@ -1,0 +1,63 @@
+---
+// 文章卡片：日期、標題、摘要、標籤。首頁與文章列表共用。
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+import TagList from './TagList.astro';
+
+interface Props {
+	post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const { title, date, description, tags } = post.data;
+---
+
+<article class="card">
+	<p class="date"><FormattedDate date={date} /></p>
+	<h2 class="title"><a href={`/blog/${post.id}/`}>{title}</a></h2>
+	<p class="excerpt">{description}</p>
+	{
+		tags.length > 0 && (
+			<div class="tags">
+				<TagList tags={tags} />
+			</div>
+		)
+	}
+</article>
+
+<style>
+	.card {
+		padding: var(--card-padding);
+		background: var(--color-surface);
+		border-radius: var(--radius-card);
+		box-shadow: var(--shadow-card);
+	}
+	.date {
+		margin: 0 0 var(--card-date-gap);
+		font-size: var(--text-meta);
+		color: var(--color-text-muted);
+	}
+	.title {
+		margin: 0 0 var(--card-title-gap);
+		font-size: var(--text-card-title);
+		line-height: var(--leading-card-title);
+		font-weight: var(--weight-bold);
+		text-wrap: balance;
+	}
+	.title a {
+		color: var(--color-heading);
+		text-decoration: none;
+	}
+	.title a:hover {
+		text-decoration: underline;
+	}
+	.excerpt {
+		margin: 0;
+		font-size: var(--text-excerpt);
+		line-height: var(--leading-excerpt);
+		color: var(--color-text-muted);
+	}
+	.tags {
+		margin-top: var(--card-excerpt-gap);
+	}
+</style>

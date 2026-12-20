@@ -1,0 +1,38 @@
+---
+// 標籤膠囊。標籤頁還沒做，所以目前是純文字，不是連結。
+interface Props {
+	tags: string[];
+}
+
+const { tags } = Astro.props;
+---
+
+{
+	tags.length > 0 && (
+		<ul class="tags" aria-label="標籤">
+			{tags.map((tag) => (
+				<li>{tag}</li>
+			))}
+		</ul>
+	)
+}
+
+<style>
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--tag-gap);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	li {
+		padding: var(--tag-padding);
+		font-size: var(--text-meta);
+		font-weight: var(--weight-medium);
+		line-height: var(--leading-ui);
+		color: var(--color-tag-text);
+		background: var(--color-surface-tint);
+		border-radius: var(--radius-pill);
+	}
+</style>

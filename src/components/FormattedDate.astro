@@ -4,12 +4,8 @@ interface Props {
 }
 
 const { date } = Astro.props;
+// frontmatter 的日期（例如 2026-12-20）會被解析成 UTC 午夜，所以用 UTC 取日期才不會差一天。
+const iso = date.toISOString().slice(0, 10);
 ---
 
-<time datetime={date.toISOString()}>
-	{date.toLocaleDateString('en-us', {
-		year: 'numeric',
-		month: 'short',
-		day: 'numeric',
-	})}
-</time>
+<time datetime={iso}>{iso}</time>
