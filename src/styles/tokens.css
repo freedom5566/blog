@@ -1,0 +1,76 @@
+:root {
+  /* 天空（背景漸層的四個停駐點） */
+  --sky-1: #3AA1D4;
+  --sky-2: #92CCE9;
+  --sky-3: #D2E7F2;
+  --sky-4: #EEF6FA;
+  --page-bg: linear-gradient(
+    180deg,
+    var(--sky-1) 0px,
+    var(--sky-2) 340px,
+    var(--sky-3) 760px,
+    var(--sky-4) 1200px
+  );
+
+  /* 表面 */
+  --color-surface: #FFFFFF;        /* 卡片（雲） */
+  --color-surface-tint: #E5F1F8;   /* 標籤底、引言底、行內 code 底 */
+  --color-divider: #D2E7F2;
+  --color-code-bg: #0F2A44;
+  --color-code-text: #D2E7F2;
+
+  /* 文字 */
+  --color-heading: #0F2A44;        /* 標題、天空上的字 */
+  --color-text: #1F3B57;           /* 內文 */
+  --color-text-muted: #4A6078;     /* 日期、摘要、頁尾 */
+
+  /* 強調 */
+  --color-link: #A8480C;           /* 陽光橘，白底 5.84:1 */
+  --color-link-underline: #D9A679;
+  --color-tag-text: #166AA8;       /* 配 surface-tint 4.99:1 */
+
+  /* 字體 */
+  --font-sans: 'Noto Sans TC', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 字級 */
+  --text-meta: 14px;
+  --text-excerpt: 16px;
+  --text-body: 18px;
+  --text-card-title: 24px;
+  --text-h2: 26px;
+  --text-post-title: 36px;
+  --leading-body: 2;
+  --leading-excerpt: 1.9;
+  --leading-title: 1.45;
+
+  /* 版面 */
+  --content-width: 760px;
+  --nav-width: 1040px;
+  --page-gutter: 24px;
+  --card-gap: 24px;
+  --card-padding: 28px 32px;
+
+  /* 形狀 */
+  --radius-card: 24px;
+  --radius-block: 16px;            /* 引言、程式碼、圖片 */
+  --radius-pill: 999px;
+  --shadow-card: 0 12px 32px rgba(15, 42, 68, 0.08);
+}
+
+/* 手機 */
+@media (max-width: 640px) {
+  :root {
+    --text-body: 17px;
+    --text-excerpt: 15px;
+    --text-card-title: 20px;
+    --text-h2: 22px;
+    --text-post-title: 27px;
+    --leading-body: 1.95;
+    --page-gutter: 16px;
+    --card-gap: 16px;
+    --card-padding: 22px;
+    --radius-card: 20px;
+    --radius-block: 14px;
+  }
+}
