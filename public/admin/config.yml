@@ -1,0 +1,55 @@
+# Sveltia CMS 設定。文件：https://sveltiacms.app/en/docs
+#
+# 登入方式：目前沒有設定 OAuth client（backend.base_url），
+# 所以線上後台請用「Sign In with Token」貼上 GitHub personal access token。
+# 本機編輯可用 Chromium 系瀏覽器開 http://localhost:4321/admin/index.html，
+# 選「Work with Local Repository」，不需要登入。
+
+backend:
+  name: github
+  repo: freedom5566/blog
+  branch: main
+
+# 圖片放在 repo 的 public/images/，文章內以絕對路徑 /images/... 引用。
+media_folder: /public/images
+public_folder: /images
+
+collections:
+  - name: posts
+    label: 文章
+    label_singular: 文章
+    folder: content/posts
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    # 檔名跟著 frontmatter 的 slug；網址只看 frontmatter 的 slug，不看檔名。
+    slug: '{{fields.slug}}'
+    fields:
+      - name: title
+        label: 標題
+        widget: string
+      - name: slug
+        label: 網址代稱（slug）
+        widget: string
+        hint: 文章網址是 /blog/<slug>/。發佈後請不要更改，留言與瀏覽數之後都以它為 key。
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', '只能使用小寫英文字母、數字與連字號（-）']
+      - name: date
+        label: 日期
+        widget: datetime
+        type: date
+        default: '{{now}}'
+      - name: tags
+        label: 標籤
+        widget: list
+        required: false
+      - name: description
+        label: 摘要
+        widget: text
+      - name: draft
+        label: 草稿
+        widget: boolean
+        default: false
+        hint: 草稿不會出現在正式網站上。
+      - name: body
+        label: 內文
+        widget: richtext
