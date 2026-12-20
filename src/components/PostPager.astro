@@ -1,0 +1,81 @@
+---
+// 文章結尾的「上一篇／下一篇」。上一篇是較舊的文章，下一篇是較新的。
+interface PagerLink {
+	href: string;
+	title: string;
+}
+
+interface Props {
+	prev?: PagerLink;
+	next?: PagerLink;
+}
+
+const { prev, next } = Astro.props;
+---
+
+{
+	(prev || next) && (
+		<nav class="pager" aria-label="上一篇與下一篇">
+			{prev && (
+				<a class="item prev" href={prev.href}>
+					<span class="direction">← 上一篇</span>
+					<span class="title">{prev.title}</span>
+				</a>
+			)}
+			{next && (
+				<a class="item next" href={next.href}>
+					<span class="direction">下一篇 →</span>
+					<span class="title">{next.title}</span>
+				</a>
+			)}
+		</nav>
+	)
+}
+
+<style>
+	.pager {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--pager-gap);
+	}
+	.item {
+		display: flex;
+		flex-direction: column;
+		gap: var(--pager-inner-gap);
+		padding: var(--pager-padding);
+		background: var(--color-surface);
+		border-radius: var(--radius-card);
+		box-shadow: var(--shadow-card);
+		text-decoration: none;
+	}
+	.prev {
+		grid-column: 1;
+	}
+	.next {
+		grid-column: 2;
+		text-align: right;
+	}
+	.direction {
+		font-size: var(--text-meta);
+		color: var(--color-text-muted);
+	}
+	.title {
+		font-size: var(--text-pager-title);
+		line-height: var(--leading-pager-title);
+		font-weight: var(--weight-bold);
+		color: var(--color-heading);
+	}
+	.item:hover .title {
+		text-decoration: underline;
+	}
+
+	@media (max-width: 640px) {
+		.pager {
+			display: flex;
+			flex-direction: column;
+		}
+		.next {
+			text-align: left;
+		}
+	}
+</style>

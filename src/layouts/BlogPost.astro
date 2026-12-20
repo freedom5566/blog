@@ -1,64 +1,79 @@
 ---
-import { Image } from 'astro:assets';
+// 文章頁版型：整篇文章放在一張大白卡片裡，結尾接上一篇／下一篇。
+// 留言區之後放在 <PostPager /> 下面。
 import FormattedDate from '../components/FormattedDate.astro';
+import PostPager from '../components/PostPager.astro';
+import TagList from '../components/TagList.astro';
 import BaseLayout from './BaseLayout.astro';
+
+interface PagerLink {
+	href: string;
+	title: string;
+}
 
 interface Props {
 	title: string;
 	description: string;
 	date?: Date;
-	heroImage?: ImageMetadata;
+	tags?: string[];
+	prev?: PagerLink;
+	next?: PagerLink;
 }
 
-const { title, description, date, heroImage } = Astro.props;
+const { title, description, date, tags = [], prev, next } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description}>
-	<article>
-		<div class="hero-image">
-			{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
-		</div>
+	<article class="post">
+		<header class="post-header">
+			{
+				date && (
+					<p class="date">
+						<FormattedDate date={date} />
+					</p>
+				)
+			}
+			<h1 class="title">{title}</h1>
+			<TagList tags={tags} />
+		</header>
 		<div class="prose">
-			<div class="title">
-				<div class="date">
-					{date && <FormattedDate date={date} />}
-				</div>
-				<h1>{title}</h1>
-				<hr />
-			</div>
 			<slot />
 		</div>
 	</article>
+	<PostPager prev={prev} next={next} />
 </BaseLayout>
 
 <style>
-	.hero-image {
-		width: 100%;
-	}
-	.hero-image img {
-		display: block;
-		margin: 0 auto;
-		border-radius: 12px;
+	.post {
+		display: flex;
+		flex-direction: column;
+		gap: var(--prose-gap);
+		padding: var(--post-padding);
+		background: var(--color-surface);
+		border-radius: var(--radius-card);
 		box-shadow: var(--shadow-card);
 	}
-	.prose {
-		width: 720px;
-		max-width: calc(100% - 2em);
-		margin: auto;
-		padding: 1em;
-		color: var(--color-text);
-	}
-	.title {
-		margin-bottom: 1em;
-		padding: 1em 0;
-		text-align: center;
-		line-height: 1;
-	}
-	.title h1 {
-		margin: 0 0 0.5em 0;
+	.post-header {
+		display: flex;
+		flex-direction: column;
+		gap: var(--post-header-gap);
+		padding-bottom: var(--post-header-padding-bottom);
+		border-bottom: var(--divider-width) solid var(--color-divider);
 	}
 	.date {
-		margin-bottom: 0.5em;
+		margin: 0;
+		font-size: var(--text-post-meta);
 		color: var(--color-text-muted);
+	}
+	.title {
+		margin: 0;
+		font-size: var(--text-post-title);
+		line-height: var(--leading-title);
+		font-weight: var(--weight-bold);
+		color: var(--color-heading);
+		text-wrap: balance;
+	}
+	.prose {
+		min-width: 0;
 	}
 </style>

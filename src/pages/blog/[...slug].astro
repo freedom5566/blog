@@ -4,18 +4,28 @@ import BlogPost from '../../layouts/BlogPost.astro';
 import { getPosts } from '../../lib/posts';
 
 export async function getStaticPaths() {
+	// getPosts() 是新到舊排序：前一個是較新的（下一篇），後一個是較舊的（上一篇）。
 	const posts = await getPosts();
-	return posts.map((post) => ({
+	const toLink = (post?: CollectionEntry<'posts'>) =>
+		post && { href: `/blog/${post.id}/`, title: post.data.title };
+
+	return posts.map((post, index) => ({
 		params: { slug: post.id },
-		props: post,
+		props: { post, prev: toLink(posts[index + 1]), next: toLink(posts[index - 1]) },
 	}));
 }
-type Props = CollectionEntry<'posts'>;
 
-const post = Astro.props;
+const { post, prev, next } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BlogPost title={post.data.title} description={post.data.description} date={post.data.date}>
+<BlogPost
+	title={post.data.title}
+	description={post.data.description}
+	date={post.data.date}
+	tags={post.data.tags}
+	prev={prev}
+	next={next}
+>
 	<Content />
 </BlogPost>
