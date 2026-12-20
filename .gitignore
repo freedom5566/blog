@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # wrangler local state
 .wrangler/
+
+# UI reference archive (extracted to docs/ui)
+blog-ui-reference.zip

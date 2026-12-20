@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog 首頁（參考稿）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans TC',system-ui,sans-serif;color:#0F2A44}
+a{color:#166AA8;text-decoration:none}a:hover{color:#0F2A44;text-decoration:underline}
+input::placeholder{color:#4A6078}
+
+</style>
+</head>
+<body>
+<!-- UI 參考稿（靜態）。只用來對照版面與數值，不是要直接搬進專案的程式碼。內文與文章標題都是示範文字。 -->
+<div style="position: relative; overflow: hidden; min-height: 1260px; background: linear-gradient(180deg,#3AA1D4 0px,#92CCE9 340px,#D2E7F2 760px,#EEF6FA 1200px)">
+<div aria-hidden="true" style="position: absolute; top: 150px; left: -60px; width: 420px; height: 120px; border-radius: 999px; background: #FFFFFF; opacity: 0.45; filter: blur(28px)"></div>
+<div aria-hidden="true" style="position: absolute; top: 300px; right: -40px; width: 520px; height: 140px; border-radius: 999px; background: #FFFFFF; opacity: 0.5; filter: blur(32px)"></div>
+<div aria-hidden="true" style="position: absolute; top: 60px; right: 22%; width: 260px; height: 70px; border-radius: 999px; background: #FFFFFF; opacity: 0.3; filter: blur(22px)"></div>
+
+<header style="position: relative; max-width: 1040px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="#" style="font-size: 20px; font-weight: 700; color: #0F2A44; padding: 10px 0">[站名]</a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">搜尋文章</label>
+<input id="q" type="search" placeholder="搜尋文章" style="width: 180px; height: 44px; box-sizing: border-box; border: 0; border-radius: 999px; padding: 0 18px; margin-right: 8px; font: inherit; font-size: 15px; color: #0F2A44; background: #FFFFFF">
+<a href="#" style="font-size: 16px; font-weight: 500; color: #0F2A44; padding: 10px 14px">文章</a>
+<a href="#" style="font-size: 16px; font-weight: 500; color: #0F2A44; padding: 10px 14px">標籤</a>
+<a href="#" style="font-size: 16px; font-weight: 500; color: #0F2A44; padding: 10px 14px">關於</a>
+<a href="#" style="font-size: 16px; font-weight: 500; color: #0F2A44; padding: 10px 14px">RSS 訂閱</a>
+</nav>
+</header>
+
+<main style="position: relative; max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-size: 15px; font-weight: 500; color: #0F2A44; letter-spacing: 0.08em">最新文章</h1>
+
+<article style="background: #FFFFFF; border-radius: 24px; padding: 28px 32px; box-shadow: 0 12px 32px rgba(15,42,68,0.08)">
+<p style="margin: 0 0 8px; font-size: 14px; color: #4A6078">2026-12-20</p>
+<h2 style="margin: 0 0 10px; font-size: 24px; line-height: 1.45; font-weight: 700"><a href="post-desktop.html" style="color: #0F2A44">AI 接手工作之後，我們要拿自由做什麼</a></h2>
+<p style="margin: 0 0 18px; font-size: 16px; line-height: 1.9; color: #4A6078">當勞動不再是活下去的條件，時間第一次完全屬於自己。這篇想談的是，那之後的日子怎麼過。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="#" style="font-size: 14px; font-weight: 500; color: #166AA8; background: #E5F1F8; border-radius: 999px; padding: 6px 14px">自由</a>
+<a href="#" style="font-size: 14px; font-weight: 500; color: #166AA8; background: #E5F1F8; border-radius: 999px; padding: 6px 14px">AI</a>
+</div>
+</article>
+<article style="background: #FFFFFF; border-radius: 24px; padding: 28px 32px; box-shadow: 0 12px 32px rgba(15,42,68,0.08)">
+<p style="margin: 0 0 8px; font-size: 14px; color: #4A6078">2026-12-12</p>
+<h2 style="margin: 0 0 10px; font-size: 24px; line-height: 1.45; font-weight: 700"><a href="post-desktop.html" style="color: #0F2A44">被工時綁住的人，怎麼替自己留一小時</a></h2>
+<p style="margin: 0 0 18px; font-size: 16px; line-height: 1.9; color: #4A6078">還沒等到解放的那一天之前，先從每天能守住的一小段時間開始。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="#" style="font-size: 14px; font-weight: 500; color: #166AA8; background: #E5F1F8; border-radius: 999px; padding: 6px 14px">生活</a>
+<a href="#" style="font-size: 14px; font-weight: 500; color: #166AA8; background: #E5F1F8; border-radius: 999px; padding: 6px 14px">勞動</a>
+</div>
+</article>
+<article style="background: #FFFFFF; border-radius: 24px; padding: 28px 32px; box-shadow: 0 12px 32px rgba(15,42,68,0.08)">
+<p style="margin: 0 0 8px; font-size: 14px; color: #4A6078">2026-12-03</p>
+<h2 style="margin: 0 0 10px; font-size: 24px; line-height: 1.45; font-weight: 700"><a href="post-desktop.html" style="color: #0F2A44">不工作的人，還算有用嗎</a></h2>
+<p style="margin: 0 0 18px; font-size: 16px; line-height: 1.9; color: #4A6078">我們習慣用產值衡量一個人。如果產值不再需要人來創造，價值要從哪裡算起。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="#" style="font-size: 14px; font-weight: 500; color: #166AA8; background: #E5F1F8; border-radius: 999px; padding: 6px 14px">價值</a>
+<a href="#" style="font-size: 14px; font-weight: 500; color: #166AA8; background: #E5F1F8; border-radius: 999px; padding: 6px 14px">自由</a>
+</div>
+</article>
+<article style="background: #FFFFFF; border-radius: 24px; padding: 28px 32px; box-shadow: 0 12px 32px rgba(15,42,68,0.08)">
+<p style="margin: 0 0 8px; font-size: 14px; color: #4A6078">2026-11-24</p>
+<h2 style="margin: 0 0 10px; font-size: 24px; line-height: 1.45; font-weight: 700"><a href="post-desktop.html" style="color: #0F2A44">底層的自由，從說「不」開始</a></h2>
+<p style="margin: 0 0 18px; font-size: 16px; line-height: 1.9; color: #4A6078">自由不一定是辭職去環遊世界。對很多人來說，它是第一次敢拒絕一件不合理的事。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="#" style="font-size: 14px; font-weight: 500; color: #166AA8; background: #E5F1F8; border-radius: 999px; padding: 6px 14px">勞動</a>
+<a href="#" style="font-size: 14px; font-weight: 500; color: #166AA8; background: #E5F1F8; border-radius: 999px; padding: 6px 14px">自我</a>
+</div>
+</article>
+
+<a href="#" style="align-self: center; font-size: 16px; font-weight: 500; padding: 12px 8px; color: #A8480C; text-decoration: underline 1px #D9A679; text-underline-offset: 4px">查看全部文章 →</a>
+
+<footer style="padding: 24px 0 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4A6078">
+<span>© 2026 [站名]</span>
+</footer>
+</main>
+</div>
+</body>
+</html>
