@@ -104,8 +104,8 @@
 
 ## 進度
 
-- [ ] 1. 建立 Astro 專案，本機可以跑
-- [ ] 2. 部署到 Workers（`*.workers.dev`）
+- [x] 1. 建立 Astro 專案，本機可以跑
+- [x] 2. 部署到 Workers（`*.workers.dev`）
 - [ ] 3. 推上 GitHub，接上 Workers Builds 自動部署
 - [ ] 4. 文章搬到 `content/posts/`，改用 `glob()` loader
 - [ ] 5. 加入 Vue integration
