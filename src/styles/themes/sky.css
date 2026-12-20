@@ -1,0 +1,38 @@
+/*
+ * Theme「sky」：整頁天空。藍色是背景，白色卡片是雲。
+ * 只放顏色、背景、陰影；對比值以 WCAG AA（一般文字 4.5:1）為準。
+ */
+[data-theme='sky'] {
+  /* 天空（背景漸層的四個停駐點，固定 px，長頁面往下停在最淺的顏色） */
+  --sky-1: #3AA1D4;
+  --sky-2: #92CCE9;
+  --sky-3: #D2E7F2;
+  --sky-4: #EEF6FA;
+  --page-bg: linear-gradient(
+    180deg,
+    var(--sky-1) 0px,
+    var(--sky-2) 340px,
+    var(--sky-3) 760px,
+    var(--sky-4) 1200px
+  );
+
+  /* 表面 */
+  --color-surface: #FFFFFF;        /* 卡片（雲） */
+  --color-surface-tint: #E5F1F8;   /* 標籤底、引言底、行內 code 底 */
+  --color-divider: #D2E7F2;
+  --color-code-bg: #0F2A44;
+  --color-code-text: #D2E7F2;
+
+  /* 文字 */
+  --color-heading: #0F2A44;        /* 標題、天空上的字 */
+  --color-text: #1F3B57;           /* 內文 */
+  --color-text-muted: #4A6078;     /* 日期、摘要、頁尾 */
+
+  /* 強調 */
+  --color-link: #A8480C;           /* 陽光橘，白底 5.84:1 */
+  --color-link-underline: #D9A679;
+  --color-tag-text: #166AA8;       /* 配 surface-tint 4.99:1 */
+
+  /* 陰影 */
+  --shadow-card: 0 12px 32px rgba(15, 42, 68, 0.08);
+}

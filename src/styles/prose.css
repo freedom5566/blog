@@ -1,0 +1,159 @@
+/*
+ * 文章內文：Markdown 轉出的元素統一在這裡處理。
+ * 用法：把 <Content /> 包在 class="prose" 的容器裡。
+ */
+.prose {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text);
+}
+
+.prose > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.prose > * + * {
+  margin-top: var(--prose-gap);
+}
+
+/* 小標 */
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  line-height: var(--leading-heading);
+  font-weight: var(--weight-bold);
+  color: var(--color-heading);
+}
+.prose h2 {
+  font-size: var(--text-h2);
+}
+.prose h3 {
+  font-size: var(--text-h3);
+}
+.prose h4,
+.prose h5,
+.prose h6 {
+  font-size: var(--text-body);
+}
+.prose > * + :is(h2, h3, h4, h5, h6) {
+  margin-top: var(--prose-gap-heading);
+}
+
+/* 行內 */
+.prose a {
+  color: var(--color-link);
+  text-decoration: underline var(--link-underline-width) var(--color-link-underline);
+  text-underline-offset: var(--link-underline-offset);
+}
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
+.prose strong,
+.prose b {
+  font-weight: var(--weight-bold);
+  color: var(--color-heading);
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: var(--text-code-inline);
+  background: var(--color-surface-tint);
+  color: var(--color-heading);
+  border-radius: var(--radius-inline);
+  padding: var(--code-inline-padding);
+}
+
+/* 清單 */
+.prose ul,
+.prose ol {
+  padding-left: var(--prose-list-indent);
+}
+.prose li > ul,
+.prose li > ol {
+  margin: 0;
+}
+
+/* 引言：淺色底圓角區塊，不用左側直線 */
+.prose blockquote {
+  margin-left: 0;
+  margin-right: 0;
+  padding: var(--quote-padding);
+  background: var(--color-surface-tint);
+  border-radius: var(--radius-block);
+  color: var(--color-heading);
+}
+.prose blockquote > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.prose blockquote > * + * {
+  margin-top: var(--prose-gap);
+}
+.prose > * + blockquote,
+.prose > blockquote + * {
+  margin-top: var(--prose-gap-block);
+}
+
+/* 程式碼區塊：深色底，可左右捲動 */
+.prose pre {
+  padding: var(--code-padding);
+  background: var(--color-code-bg);
+  color: var(--color-code-text);
+  border-radius: var(--radius-block);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  line-height: var(--leading-code);
+}
+.prose pre code {
+  font-size: inherit;
+  background: none;
+  color: inherit;
+  border-radius: 0;
+  padding: 0;
+}
+
+/* 圖片：跟內文同寬、圓角 */
+.prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-block);
+}
+.prose > * + :is(p:has(> img:only-child), figure),
+.prose > :is(p:has(> img:only-child), figure) + * {
+  margin-top: var(--prose-gap-block);
+}
+.prose figure {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* 分隔線 */
+.prose hr {
+  border: 0;
+  border-top: var(--divider-width) solid var(--color-divider);
+}
+.prose > * + hr,
+.prose > hr + * {
+  margin-top: var(--prose-gap-block);
+}
+
+/* 表格：太寬時左右捲動 */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.prose th,
+.prose td {
+  padding: var(--table-cell-padding);
+  border-bottom: var(--divider-width) solid var(--color-divider);
+  text-align: left;
+}
+.prose th {
+  font-weight: var(--weight-bold);
+  color: var(--color-heading);
+}

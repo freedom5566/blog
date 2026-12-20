@@ -1,75 +1,144 @@
+/*
+ * Design token（與風格無關的部分）：字體、字級、版面、間距、形狀。
+ * 顏色、背景、陰影由 themes/*.css 以 [data-theme='名稱'] 提供；
+ * theme 也可以覆寫這裡的任何 token。
+ * 數值對照 docs/ui/mockups/。
+ */
 :root {
-  /* 天空（背景漸層的四個停駐點） */
-  --sky-1: #3AA1D4;
-  --sky-2: #92CCE9;
-  --sky-3: #D2E7F2;
-  --sky-4: #EEF6FA;
-  --page-bg: linear-gradient(
-    180deg,
-    var(--sky-1) 0px,
-    var(--sky-2) 340px,
-    var(--sky-3) 760px,
-    var(--sky-4) 1200px
-  );
-
-  /* 表面 */
-  --color-surface: #FFFFFF;        /* 卡片（雲） */
-  --color-surface-tint: #E5F1F8;   /* 標籤底、引言底、行內 code 底 */
-  --color-divider: #D2E7F2;
-  --color-code-bg: #0F2A44;
-  --color-code-text: #D2E7F2;
-
-  /* 文字 */
-  --color-heading: #0F2A44;        /* 標題、天空上的字 */
-  --color-text: #1F3B57;           /* 內文 */
-  --color-text-muted: #4A6078;     /* 日期、摘要、頁尾 */
-
-  /* 強調 */
-  --color-link: #A8480C;           /* 陽光橘，白底 5.84:1 */
-  --color-link-underline: #D9A679;
-  --color-tag-text: #166AA8;       /* 配 surface-tint 4.99:1 */
-
-  /* 字體 */
-  --font-sans: 'Noto Sans TC', system-ui, sans-serif;
+  /* 字體（--font-noto-sans-tc 由 astro.config.mjs 的 fonts 設定產生，已含 fallback） */
+  --font-sans: var(--font-noto-sans-tc);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
 
   /* 字級 */
-  --text-meta: 14px;
+  --text-meta: 14px;               /* 卡片日期、標籤、頁尾 */
+  --text-post-meta: 15px;          /* 文章頁日期 */
+  --text-label: 15px;              /* 區塊小標（最新文章） */
   --text-excerpt: 16px;
+  --text-link: 16px;               /* 獨立的文字連結（查看全部文章） */
+  --text-nav: 16px;
+  --text-brand: 20px;              /* 站名 */
   --text-body: 18px;
+  --text-code: 15px;               /* 程式碼區塊 */
+  --text-code-inline: 0.9em;
+  --text-pager-title: 17px;        /* 上一篇／下一篇的標題 */
   --text-card-title: 24px;
+  --text-h3: 21px;
   --text-h2: 26px;
   --text-post-title: 36px;
+
+  /* 行距與字距 */
+  --leading-ui: 1.6;               /* 介面文字的預設行距 */
   --leading-body: 2;
   --leading-excerpt: 1.9;
+  --leading-card-title: 1.45;
   --leading-title: 1.45;
+  --leading-heading: 1.5;          /* 內文小標 */
+  --leading-code: 1.8;
+  --leading-pager-title: 1.6;
+  --tracking-label: 0.08em;
 
   /* 版面 */
   --content-width: 760px;
   --nav-width: 1040px;
   --page-gutter: 24px;
+  --header-padding-y: 20px;
+  --main-padding-top: 48px;
+  --main-padding-bottom: 64px;
+  --footer-padding-top: 24px;
   --card-gap: 24px;
   --card-padding: 28px 32px;
+  --post-padding: 56px clamp(24px, 6vw, 64px);
+  --pager-gap: 24px;
+  --pager-padding: 22px 26px;
+  --pager-inner-gap: 6px;
+  --menu-padding: 16px;            /* 手機選單 */
+  --menu-gap: 4px;
+  --menu-link-padding: 11px 8px;
+
+  /* 元件內的間距 */
+  --control-size: 44px;            /* 按鈕、輸入框的高度（觸控目標） */
+  --nav-gap: 8px;
+  --nav-link-padding: 10px 14px;
+  --brand-padding: 10px 0;
+  --header-gap: 12px;
+  --tag-gap: 8px;
+  --tag-padding: 6px 14px;
+  --card-date-gap: 8px;            /* 卡片：日期到標題 */
+  --card-title-gap: 10px;          /* 卡片：標題到摘要 */
+  --card-excerpt-gap: 18px;        /* 卡片：摘要到標籤 */
+  --more-link-padding: 12px 8px;
+  --post-header-gap: 14px;
+  --post-header-padding-bottom: 28px;
+
+  /* 內文（prose） */
+  --prose-gap: 24px;               /* 段落、清單等區塊之間 */
+  --prose-gap-heading: 48px;       /* 小標上方 */
+  --prose-gap-block: 32px;         /* 引言、圖片上下 */
+  --prose-list-indent: 1.4em;
+  --quote-padding: 24px 28px;
+  --code-padding: 22px 24px;
+  --code-inline-padding: 2px 6px;
+  --table-cell-padding: 10px 14px;
+  --link-underline-width: 1px;
+  --link-underline-offset: 4px;
 
   /* 形狀 */
   --radius-card: 24px;
   --radius-block: 16px;            /* 引言、程式碼、圖片 */
+  --radius-inline: 6px;            /* 行內 code */
   --radius-pill: 999px;
-  --shadow-card: 0 12px 32px rgba(15, 42, 68, 0.08);
+  --divider-width: 1px;
 }
 
 /* 手機 */
 @media (max-width: 640px) {
   :root {
-    --text-body: 17px;
+    --text-meta: 13px;
+    --text-post-meta: 14px;
+    --text-label: 14px;
     --text-excerpt: 15px;
+    --text-nav: 17px;
+    --text-brand: 19px;
+    --text-body: 17px;
+    --text-code: 14px;
+    --text-pager-title: 16px;
     --text-card-title: 20px;
+    --text-h3: 19px;
     --text-h2: 22px;
     --text-post-title: 27px;
     --leading-body: 1.95;
+    --leading-excerpt: 1.85;
+    --leading-card-title: 1.5;
+
     --page-gutter: 16px;
+    --header-padding-y: 12px;
+    --main-padding-top: 16px;
+    --main-padding-bottom: 40px;
+    --footer-padding-top: 8px;
     --card-gap: 16px;
     --card-padding: 22px;
+    --post-padding: 28px 22px;
+    --pager-gap: 12px;
+    --pager-padding: 18px 20px;
+    --pager-inner-gap: 4px;
+
+    --tag-padding: 6px 13px;
+    --card-date-gap: 6px;
+    --card-title-gap: 8px;
+    --card-excerpt-gap: 14px;
+    --post-header-gap: 12px;
+    --post-header-padding-bottom: 22px;
+
+    --prose-gap: 20px;
+    --prose-gap-heading: 36px;
+    --prose-gap-block: 24px;
+    --prose-list-indent: 1.3em;
+    --quote-padding: 18px 20px;
+    --code-padding: 18px;
+
     --radius-card: 20px;
     --radius-block: 14px;
   }
