@@ -7,7 +7,7 @@
 - GitHub repo：https://github.com/freedom5566/blog
 - 線上網站（暫時網址）：https://blog.agdaxs5566.workers.dev/
 - 自訂網域：尚未決定，排在最後（進度第 9 項），目前先不處理。
-- 站名：**自由以後呢**（2026-12-20 站主決定先用這個，之後可能再調整）。設定在 `src/consts.ts` 的 `SITE_TITLE`。考慮過但沒採用：「自由是選擇」（容易被讀成在責怪沒有選擇的人，也容易聯想到傅利曼的《自由選擇》）；備選「有得選」。
+- 站名：**自由以後呢**（2026-12-20 站主決定先用這個，之後可能再調整）。設定在 `src/consts.ts` 的 `SITE_TITLE`。站台描述：「當人不需要煩惱生存，還剩下甚麼」，設定在同一個檔的 `SITE_DESCRIPTION`。考慮過但沒採用：「自由是選擇」（容易被讀成在責怪沒有選擇的人，也容易聯想到傅利曼的《自由選擇》）；備選「有得選」。
  
 ## 目標
  
@@ -31,24 +31,31 @@
 ```
 /
 ├─ content/
-│   └─ posts/*.md          文章（與框架無關）
+│   ├─ posts/*.md          文章（與框架無關）
+│   └─ pages/*.md          單頁內容（例如關於頁）
+├─ docs/
+│   └─ ui/                 UI 參考資料與 mockup（不會被 build 進網站）
 ├─ public/
 │   ├─ admin/              Sveltia CMS（index.html + config.yml）
 │   └─ images/             文章圖片
 ├─ src/
-│   ├─ layouts/            版型
+│   ├─ layouts/            版型（BaseLayout 是共用外框）
 │   ├─ components/         元件（.astro 與 .vue）
 │   ├─ pages/              路由
+│   ├─ theme.ts            目前使用的風格與是否載入特效
 │   └─ styles/
-│       ├─ tokens.css      design token（CSS variable）
+│       ├─ tokens.css      design token（與風格無關：字級、版面、間距、形狀）
+│       ├─ base.css        reset 與 body 基礎樣式
 │       ├─ prose.css       文章內文樣式（全域）
-│       └─ themes/*.css    每個風格一個檔
+│       └─ themes/*.css    每個風格一個檔（顏色、背景、陰影）
 ├─ astro.config.mjs
 ├─ wrangler.jsonc
 └─ CLAUDE.md
 ```
  
 `content/` 在 `src/` 之外，用 Astro content collections 的 `glob()` loader 讀取。
+
+單頁內容（例如關於頁）放在 `content/pages/`，一頁一個 `.md`，frontmatter 只放 `title` 與 `description`，同樣遵守「規則 > 文章」的精神；網址由 `src/pages/` 裡對應的路由檔決定。
  
 ## 規則
  
@@ -222,7 +229,9 @@
  
 ## 關於頁文案（2026-12-21 站主定稿）
  
-三條身分用列表，後面兩段用一般段落。尚未放進 repo（關於頁目前仍是 Lorem ipsum）。`description` 尚未決定。
+已放進 repo：`content/pages/about.md`，可以從後台的「頁面 › 關於」編輯。`description` 目前是「一個還在路上的人，往自由走的思考與紀錄。」
+
+定稿時講的是「三條身分用列表，後面兩段用一般段落」（如下）；repo 裡的版本三條身分目前是三個一般段落，沒有用列表。
  
 ```markdown
 - 一位軟硬體整合工程師，從手工寫軟體的時代走進 AI 時代。AI 解放了絕大多數的開發工作後，工程師還要幹嘛？
