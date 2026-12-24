@@ -20,6 +20,8 @@
   --color-surface: #FFFFFF;        /* 卡片（雲） */
   --color-surface-tint: #E5F1F8;   /* 標籤底、引言底、行內 code 底 */
   --color-divider: #D2E7F2;
+  --color-image-border: #C9DDEA;   /* 內文圖片的細框，比 divider 深一點 */
+  --color-lightbox-scrim: rgba(15, 42, 68, 0.9); /* 點圖放大時蓋住頁面的深色底 */
   --color-code-bg: #0F2A44;
   --color-code-text: #D2E7F2;
 
@@ -35,4 +37,5 @@
 
   /* 陰影 */
   --shadow-card: 0 12px 32px rgba(15, 42, 68, 0.08);
+  --shadow-image: 0 8px 24px rgba(15, 42, 68, 0.10);   /* 內文圖片 */
 }

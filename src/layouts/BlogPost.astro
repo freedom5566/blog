@@ -2,6 +2,7 @@
 // 文章頁版型：整篇文章放在一張大白卡片裡，結尾接上一篇／下一篇。
 // 留言區之後放在 <PostPager /> 下面。
 import FormattedDate from '../components/FormattedDate.astro';
+import ImageLightbox from '../components/ImageLightbox.astro';
 import PostPager from '../components/PostPager.astro';
 import TagList from '../components/TagList.astro';
 import BaseLayout from './BaseLayout.astro';
@@ -41,6 +42,7 @@ const { title, description, date, tags = [], prev, next } = Astro.props;
 		</div>
 	</article>
 	<PostPager prev={prev} next={next} />
+	<ImageLightbox />
 </BaseLayout>
 
 <style>

@@ -114,12 +114,19 @@
   padding: 0;
 }
 
-/* 圖片：跟內文同寬、圓角 */
+/*
+ * 圖片：不放大超過原始尺寸，大圖縮到內文寬，比內文窄的圖置中。
+ * 細框與淡陰影讓白底的圖在白色卡片上看得出邊界。
+ * 點圖放大在 components/ImageLightbox.astro。
+ */
 .prose img {
   display: block;
-  width: 100%;
+  max-width: 100%;
   height: auto;
+  margin-inline: auto;
+  border: var(--image-border-width) solid var(--color-image-border);
   border-radius: var(--radius-block);
+  box-shadow: var(--shadow-image);
 }
 .prose > * + :is(p:has(> img:only-child), figure),
 .prose > :is(p:has(> img:only-child), figure) + * {

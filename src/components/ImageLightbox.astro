@@ -1,0 +1,164 @@
+---
+// 點圖放大：內文（.prose）裡的圖片點了以後，用原生 <dialog> 顯示大圖。
+// 文章維持標準 Markdown 圖片語法；沒有 JavaScript 時圖片就是一般圖片。
+// 只放在文章頁的版型（layouts/BlogPost.astro），而且要放在 .prose 外面。
+//
+// 關閉方式：點任何地方（背景、大圖、關閉按鈕）或按 Esc。
+// 「點背景關閉」的原生寫法是 <dialog closedby="any">，但 Safari 27.3 才支援
+// （2026-12 查 MDN 與 caniuse），所以用 click 事件自己關。
+---
+
+<dialog class="lightbox" aria-label="放大的圖片">
+	<button class="close" type="button" aria-label="關閉" autofocus>
+		<svg class="close-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<path d="M5 5l10 10M15 5L5 15"></path>
+		</svg>
+	</button>
+	<img class="image" alt="" />
+</dialog>
+
+<script>
+	const dialog = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+	const large = dialog?.querySelector<HTMLImageElement>('.image');
+
+	if (dialog && large) {
+		const open = (img: HTMLImageElement) => {
+			// 還沒載入或載入失敗的圖沒有原始尺寸，不開。
+			if (!img.naturalWidth) return;
+			large.src = img.currentSrc || img.src;
+			large.alt = img.alt;
+			// 大圖的尺寸由 CSS 依原始尺寸與螢幕大小算出來。
+			dialog.style.setProperty('--image-width', String(img.naturalWidth));
+			dialog.style.setProperty('--image-height', String(img.naturalHeight));
+			dialog.showModal();
+		};
+
+		for (const img of document.querySelectorAll<HTMLImageElement>('.prose img')) {
+			// 包在連結裡的圖維持連結的行為。
+			if (img.closest('a')) continue;
+			img.dataset.zoomable = '';
+			img.tabIndex = 0;
+			img.setAttribute('role', 'button');
+			img.setAttribute('aria-haspopup', 'dialog');
+			img.setAttribute('aria-label', img.alt ? `放大圖片：${img.alt}` : '放大圖片');
+			img.addEventListener('click', () => open(img));
+			img.addEventListener('keydown', (event) => {
+				if (event.key !== 'Enter' && event.key !== ' ') return;
+				event.preventDefault();
+				open(img);
+			});
+		}
+
+		// dialog 撐滿整個畫面，所以點到的不管是背景、大圖還是關閉按鈕，都是關閉。
+		dialog.addEventListener('click', () => dialog.close());
+	}
+</script>
+
+<style>
+	:global(.prose img[data-zoomable]) {
+		cursor: zoom-in;
+	}
+
+	/* 開著的時候頁面不跟著捲；保留捲軸的位置，頁面才不會左右跳一下。 */
+	:global(html:has(dialog.lightbox[open])) {
+		overflow: hidden;
+		scrollbar-gutter: stable;
+	}
+
+	/*
+	 * 深色底畫在 dialog 本身（撐滿畫面），不畫在 ::backdrop：
+	 * ::backdrop 能不能拿到 theme 的 token 各瀏覽器版本不一致。
+	 */
+	.lightbox {
+		position: fixed;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		padding: var(--lightbox-padding);
+		border: 0;
+		background: var(--color-lightbox-scrim);
+		overflow: hidden;
+		cursor: zoom-out;
+		container-type: size;
+	}
+	.lightbox[open] {
+		display: grid;
+		place-items: center;
+	}
+	.lightbox::backdrop {
+		background: transparent;
+	}
+
+	/* 盡量放大到畫面容得下，但不超過原圖的 --lightbox-max-zoom 倍。 */
+	.image {
+		display: block;
+		width: min(
+			calc(var(--image-width) * var(--lightbox-max-zoom) * 1px),
+			100cqw,
+			calc(100cqh * var(--image-width) / var(--image-height))
+		);
+		max-width: none;
+		height: auto;
+		aspect-ratio: var(--image-width) / var(--image-height);
+		border-radius: var(--radius-block);
+		background: var(--color-surface);
+	}
+
+	.close {
+		position: absolute;
+		top: var(--lightbox-padding);
+		right: var(--lightbox-padding);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--control-size);
+		height: var(--control-size);
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-pill);
+		background: var(--color-surface);
+		color: var(--color-heading);
+		box-shadow: var(--shadow-card);
+		cursor: pointer;
+	}
+	.close-icon {
+		width: var(--icon-size);
+		height: var(--icon-size);
+	}
+
+	/*
+	 * 開合過場：淡入淡出，大圖稍微放大。
+	 * 關閉時的淡出需要 display 與 overlay 的 allow-discrete 過場；
+	 * 不支援的瀏覽器會直接關掉，不影響功能。
+	 */
+	@media (prefers-reduced-motion: no-preference) {
+		.lightbox {
+			opacity: 0;
+			transition:
+				opacity var(--lightbox-duration) ease,
+				display var(--lightbox-duration) allow-discrete,
+				overlay var(--lightbox-duration) allow-discrete;
+		}
+		.lightbox[open] {
+			opacity: 1;
+		}
+		.image {
+			scale: var(--lightbox-scale-from);
+			transition: scale var(--lightbox-duration) ease;
+		}
+		.lightbox[open] .image {
+			scale: 1;
+		}
+		@starting-style {
+			.lightbox[open] {
+				opacity: 0;
+			}
+			.lightbox[open] .image {
+				scale: var(--lightbox-scale-from);
+			}
+		}
+	}
+</style>

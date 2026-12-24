@@ -92,6 +92,13 @@
   --radius-inline: 6px;            /* 行內 code */
   --radius-pill: 999px;
   --divider-width: 1px;
+  --image-border-width: 1px;       /* 內文圖片的細框 */
+
+  /* 點圖放大（ImageLightbox） */
+  --lightbox-padding: 24px;        /* 大圖與螢幕邊緣的距離 */
+  --lightbox-max-zoom: 2;          /* 最多放大到原圖的幾倍 */
+  --lightbox-duration: 200ms;      /* 開合過場 */
+  --lightbox-scale-from: 0.96;     /* 開合時大圖的起始縮放 */
 }
 
 /* 手機 */
@@ -142,5 +149,7 @@
 
     --radius-card: 20px;
     --radius-block: 14px;
+
+    --lightbox-padding: 12px;
   }
 }
