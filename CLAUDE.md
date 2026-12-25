@@ -5,8 +5,8 @@
 ## 專案位置
  
 - GitHub repo：https://github.com/freedom5566/blog
-- 線上網站（暫時網址）：https://blog.agdaxs5566.workers.dev/
-- 自訂網域：尚未決定，排在最後（進度第 9 項），目前先不處理。
+- 線上網站：https://blog.freedomthenwhat.com/ （2026-12-25 定案，在 dashboard 綁成 Custom Domain，`wrangler.jsonc` 的 `routes` 也有同一筆）。
+- `*.workers.dev` 網址與 preview URL 已關閉（`wrangler.jsonc` 的 `workers_dev: false`、`preview_urls: false`）。這兩行不要拿掉：deploy 時以設定檔為準，日後若 `routes` 被移除而沒有 `workers_dev: false`，workers.dev 會被重新打開。
 - 站名：**自由以後呢**（2026-12-20 站主決定先用這個，之後可能再調整）。設定在 `src/consts.ts` 的 `SITE_TITLE`。站台描述：「當人不需要煩惱生存，還剩下甚麼」，設定在同一個檔的 `SITE_DESCRIPTION`。考慮過但沒採用：「自由是選擇」（容易被讀成在責怪沒有選擇的人，也容易聯想到傅利曼的《自由選擇》）；備選「有得選」。
  
 ## 目標

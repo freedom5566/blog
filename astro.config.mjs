@@ -6,7 +6,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://example.com',
+	site: 'https://blog.freedomthenwhat.com',
 	integrations: [sitemap(), vue()],
 	markdown: {
 		// 程式碼區塊用 prose.css 的單色樣式，不做語法上色。
