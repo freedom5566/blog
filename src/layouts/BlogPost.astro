@@ -24,7 +24,7 @@ interface Props {
 const { title, description, date, tags = [], prev, next } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} publishedTime={date}>
 	<article class="post">
 		<header class="post-header">
 			{

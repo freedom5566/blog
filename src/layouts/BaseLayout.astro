@@ -10,15 +10,17 @@ import { THEME } from '../theme';
 interface Props {
 	title: string;
 	description: string;
+	/** 只有文章頁會給，原樣交給 <BaseHead />。 */
+	publishedTime?: Date;
 }
 
-const { title, description } = Astro.props;
+const { title, description, publishedTime } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="zh-Hant" data-theme={THEME.name}>
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead title={title} description={description} publishedTime={publishedTime} />
 	</head>
 	<body>
 		<div class="page">
