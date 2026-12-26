@@ -4,6 +4,7 @@ paths:
   - "content/**/*.md"
   - "public/images/**/*"
   - "public/admin/**/*"
+  - "public/favicon.*"
   - "docs/ui/**/*"
   - "astro.config.mjs"
 ---
