@@ -46,7 +46,7 @@
 
 ### 會卡到的細節
 
-- **`heroImage`**：`BlogPost.astro` 還留著這個 prop，`about.astro` 也在用。mockup 的文章頁沒有頭圖，frontmatter 也沒有圖片欄位，建議整個拿掉。`BaseHead.astro` 另外用 `blog-placeholder-1.jpg` 當分享預設圖，那是第 8 項 SEO 的事。
+- **`heroImage`**：`BlogPost.astro` 還留著這個 prop，`about.astro` 也在用。mockup 的文章頁沒有頭圖，frontmatter 也沒有圖片欄位，建議整個拿掉。`BaseHead.astro` 的分享預設圖已換成 `src/assets/og-default.png`（2026-12-26）。
 - **`lang`**：`index.astro`、`blog/index.astro`、`BlogPost.astro` 三處都是 `<html lang="en">`，要改成 `zh-Hant`。
 - **站名**：`src/consts.ts` 的 `SITE_TITLE` 還是 `Astro Blog`，站名未定，先不要自己取。
 - **還沒有對應功能的導覽項目**：「標籤」頁不存在，「搜尋」沒有實作。不要做出點了沒反應的東西；動工前先問站主是先隱藏，還是連同功能一起做。「RSS 訂閱」連到 `/rss.xml`，這個已經有了。
