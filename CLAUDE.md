@@ -130,111 +130,16 @@
 - 「無法選擇儲存庫根目錄」：瀏覽器的選資料夾視窗沒有交出資料夾（取消、拒絕權限，或 Chrome 擋掉該位置，例如桌面、文件、下載本身）。
 - 「所選資料夾不是儲存庫根目錄」：選到的資料夾裡沒有 `.git`。
  
-## UI 方向（第一套 theme「sky」，2026-12-20 討論；首頁與文章頁已實作並合併到 main）
- 
-站的主題：AI 解放人類之後，人獲得自由該做什麼；關心被資本主義社會困住的底層人們如何活出自我。
- 
-**整體概念：「整頁天空」。** 藍色是背景，白色是雲。不是「灰白底加藍色點綴」（站主明確不喜歡這種）。
- 
-- 頁面背景：由上往下的天空漸層，用固定 px 停駐點，長頁面往下會停在淺色。
-- 內容：白色圓角卡片浮在天空上，不加邊框，用很淡的陰影。
-- 排版參考：docfunc.com、cloudarchitectec.com 的簡潔感（一個強調色、留白多、資訊分層清楚）。
-- 文字比兩個參考站更安靜：內文欄窄、字大、行距鬆，適合長文。
- 
-**色票（取自站主提供的參考圖，色相約 200°–205°）**
- 
-| 用途 | 色碼 | 備註 |
-|---|---|---|
-| 高空 | `#1B79BE` | 白字放上面對比 4.64:1 |
-| 天空 | `#3AA1D4` | 白字只有 2.91:1，上面的字一律用深藍 |
-| 淺空 | `#92CCE9` | |
-| 雲影 | `#D2E7F2` | |
-| 雲（卡片） | `#FFFFFF` | |
-| 文字連結（陽光橘） | `#A8480C` | 白底 5.84:1，加細底線 |
-| 標籤字 | `#166AA8` | 白底 5.74:1 |
-| 標籤底 | `#E5F1F8` | 配標籤字 4.99:1 |
-| 文字 | `#0F2A44` | |
-| 次要文字 | `#4A6078` | 白底 6.49:1 |
- 
-文字對比一律要過 WCAG AA（一般文字 4.5:1）。
- 
-**第二套 theme 的想法（之後再做）：**「薄霧」，同色相、低飽和（`#6C97AF` → `#A3BFDA`）。
- 
-**首頁排版（已決定）**
- 
-- 單欄置中，內容寬約 760px。
-- 導覽列：左邊站名；右邊依序是搜尋文章（輸入框）、文章、標籤、關於、RSS 訂閱。
-- 導覽列下方直接是「最新文章」列表。
-- 文章卡片：日期、標題、摘要（`description`）、標籤（`tags`）。不放縮圖、不放閱讀時間。
-- 頁尾：只有版權（RSS 已移到導覽列）。
-- 已試過後拿掉（站主覺得突兀）：頁首大標語、列表上方的自我介紹卡片、列表下方的標籤區塊。自我介紹留在關於頁，標籤留在標籤頁，從導覽列進入。
-- 搜尋：要有，但純靜態站的做法尚未評估。
- 
-**文章頁排版（站主已確認，2026-12-20）**
- 
-- 整篇文章放在一張大白卡片裡，天空留在四周。
-- 開頭：日期、標題、標籤，下面一條淡分隔線（`#D2E7F2`）。
-- 內文：桌機 18px、行距 2；手機 17px、行距 1.95。內文色 `#1F3B57`。
-- 引言：淺藍底（`#E5F1F8`）圓角區塊，不用左側直線。
-- 程式碼區塊：深藍底（`#0F2A44`）配淺字（`#D2E7F2`），可左右捲動；行內 code 用淺藍底。
-- 圖片：見下方「文章圖片」。
-- 結尾：上一篇／下一篇兩張小卡片，手機上下疊；留言區之後放在它們下面。
-- 不放目錄。
- 
-**文章圖片（2026-12-25 定案並已實作；之後所有文章的圖片都照這個方式處理）**
- 
-起因：`/blog/claude-refund-20261222/` 貼了白底截圖，在白色卡片上看不出邊界；另外原本的 `width: 100%` 會把小圖放大（390px 寬的截圖被拉到 632px，模糊又很長）。
- 
-寫文章時怎麼放圖：
+## UI 方向（已搬到 `.claude/rules/ui.md`）
 
-- 圖檔放 `public/images/`（後台上傳也是存到這裡），檔名用「文章 slug 加用途」，例如 `claude-refund-20261222-usage.png`。
-- 文章裡只寫標準語法 `![替代文字](/images/檔名.png)`，一張圖自己一段。不寫 HTML、不指定寬高、不加任何 class。
-- 替代文字要寫清楚圖的內容：它同時是螢幕閱讀器念的文字，也是點圖放大時大圖的說明。
-- 圖檔用原始尺寸存，不要事先放大。小圖在頁面上就是小的，要看細節靠點圖放大。
-- 照片用 WebP（quality 85、原始尺寸），檔案比 PNG 小很多：組電腦那篇的 5 張照片合計從 3.11 MiB 降到 0.28 MiB。後台上傳的點陣圖會自動轉成 WebP（`public/admin/config.yml` 的 `media_libraries`，2026-12-26 加入，尚未實際上傳測試過）；自己放進 `public/images/` 的照片要先轉好。
-- 換圖要用新檔名，不要用同名檔案覆蓋：Astro 的快取會留著舊的寬高。本機可用 `npx astro build --force` 重建。
+UI（theme「sky」的色票、首頁與文章頁排版、連結顏色、手機版、mockup）、文章圖片、分享圖片（og:image）、網站圖示（favicon）、SEO 進度的決策都在 `.claude/rules/ui.md`。動到這些之前先讀那個檔。
 
-畫面層怎麼呈現（全部由畫面層處理，文章不用配合）：
+它是 path-scoped rule：Claude Code 用 Read、Write、Edit 開到符合它 `paths` 的檔案時才會自動載入；用 shell 指令改檔（例如 `sed -i`）不會觸發，要自己先讀。
 
-- 圖片不放大超過原始尺寸；比內文窄的圖置中，大圖縮到內文寬。樣式在 `src/styles/prose.css` 的 `.prose img`。
-- 寬高與 lazy load 由 `src/lib/markdown-images.mjs` 在 build 時處理（2026-12-26，commit `b796ffa`），文章不用配合：它讀 `public/` 裡的圖檔，替 `<img>` 補上 `width`、`height`，每篇第二張圖起加 `loading="lazy"`。它是 Sätteri 的 hast 外掛，在 `astro.config.mjs` 用 `processor: satteri({ hastPlugins: [markdownImages] })` 掛上；不要改用已 deprecated 的 `markdown.rehypePlugins`，也不要另外安裝 `satteri`（會出現兩個版本）。
-- 每張圖有細框與淡陰影，讓白底截圖在白卡片上看得出邊界；圓角用 `--radius-block`。token：`--color-image-border`（`#C9DDEA`）、`--shadow-image`（`0 8px 24px rgba(15,42,68,0.10)`）、`--image-border-width`。
-- 點圖放大：`src/components/ImageLightbox.astro`，由文章版型 `src/layouts/BlogPost.astro` 載入（關於頁共用這個版型，所以也有），必須放在 `.prose` 外面。用瀏覽器原生 `<dialog>` 的 `showModal()`，不裝套件、不用 Vue island，script 約 700 bytes。
-  - 大圖放大到螢幕容得下的大小，最多原圖的 2 倍（`--lightbox-max-zoom`）。尺寸由 CSS 用 container query 單位算，script 只把原圖寬高寫進 CSS variable。
-  - 關閉：點任何地方（背景、大圖、右上角關閉按鈕）或按 Esc。圖片可用鍵盤聚焦，按 Enter 開啟，關閉後焦點回到原圖。
-  - 包在連結裡的圖不放大，維持連結的行為。
-  - 過場動畫包在 `prefers-reduced-motion: no-preference` 裡；關閉的淡出在不支援 `overlay` 過場的瀏覽器會直接關掉。
-  - 深色遮罩（`--color-lightbox-scrim`）畫在 `<dialog>` 本身，不畫在 `::backdrop`。
-  - 「點背景關閉」用 click 事件，不用 `closedby="any"`：2026-12 查 MDN 與 caniuse，Safari 27.3 才支援，剛成為 Baseline，覆蓋率約 76%。等它變成 Widely available 再考慮換。
+最重要的兩條圖片規則留在這裡：
 
-不要做的事：
-
-- 不要把 `.prose img` 改回 `width: 100%`（小圖會被放大變糊）。
-- 不要為了圖片呈現去改文章的 Markdown，或要求文章用特殊語法。
-- 試過但不採用：圖片外墊淺藍底（連續多張長截圖時太重）。
-- 圖說（把替代文字顯示在圖下）：站主尚未決定，先不加。需要 build 時多一個轉換步驟，套件未查。
- 
-**連結顏色（為了避免整頁都是藍色）**
- 
-- 定案「陽光橘」：`#A8480C` 加細底線（底線色 `#D9A679`）。白底 5.84:1、標籤底 5.08:1、淺天空底 4.79:1。
-- 用在內文連結和「查看全部文章」這類文字連結。標籤維持淺藍底膠囊（字色 `#166AA8`）。
- 
-**手機版（站主已確認）**
- 
-- 導覽列收成站名加一個選單按鈕，點開後是搜尋框和四個連結直排。
-- 卡片左右各留 16px，圓角縮為 20px。
- 
-**Mockup：** https://claude.ai/artifact/9SBGYpSdHmEiTu2TR6tY7x （首頁、文章頁，各有桌機與手機版）。靜態匯出版放在 repo 的 `docs/ui/mockups/`，說明在 `docs/ui/README.md`，VS Code 那邊的 Claude 看的是這一份。
- 
-**雲（2026-12-25）：** 試過「加強暈染」與「蓬鬆積雲」兩個版本，站主決定先維持現狀，不改。
-
-**分享圖片（og:image，2026-12-26）：** 全站共用一張 1200×630。站主從四個方向選了「A 天空」：天空漸層、站名大字靠左、下面是站台描述、左下角網址，文字用深藍 `#0F2A44`。設計稿在 https://claude.ai/artifact/J7dM6DUSHXiv3gEf5FDgJS （沒選的是 B 雲卡片、C 提問、D 雲層之上）。已放進 repo 並上線（commit `cff2dc9`）：檔案是 `src/assets/og-default.png`（1200×630，約 280 KB），`BaseHead.astro` 以它為預設圖，並補了 `og:image:width`、`og:image:height`、`og:image:alt`；佔位圖已刪除。
-
-**網站圖示（favicon，2026-12-26）：** 站主喜歡喝茶，選了東方美人茶的意象：一片揉捻後扭轉的茶乾，顏色是著蜒茶的五色（白毫米白 `#F4EFDD`、橄欖綠 `#8E9B52`、金黃 `#D9B348`、赭紅 `#B5533A`、深褐 `#5E3F28`），透明底、深褐外框。定案是設計稿裡的「捲葉 01 加粗」（同一個畫布，沒選的還有另外九個捲葉變化與螺旋葉、五色一朵）。站主明確不要平整的鮮綠色葉子。`favicon.svg` 與 `favicon.ico`（16／32／48）已覆蓋 `public/` 裡的同名檔（commit `b1aa428`），`BaseHead.astro` 不用改。`favicon.svg` 一度帶著下載時被加上的 C2PA metadata，已在 commit `e8623f4` 換回 753 bytes 的乾淨版本；之後更新圖示用貼文字的方式，不要用下載的檔案。
-
-**SEO 進度（第 8 項，2026-12-26 盤點）：** 已完成：Search Console 以「網域」資源登記 `freedomthenwhat.com`（DNS TXT 驗證，那條紀錄不要刪）並提交 `sitemap-index.xml`；分享圖片；網站圖示。commit `e8623f4` 補上其餘項目：`src/pages/robots.txt.ts` 動態產生 `robots.txt`（含 Sitemap 行）、文章頁 `og:type` 為 `article` 並帶 `article:published_time`（台灣時間當天 00:00）、全站 `og:site_name` 與 `og:locale`（`zh_TW`）、文章頁的 Article JSON-LD；作者名稱在 `src/consts.ts` 的 `AUTHOR_NAME`。2026-12-26 21:25 檢查線上：`robots.txt` 與兩篇文章的 Open Graph 標記都已生效；JSON-LD 已由站主貼上 `/blog/pc-diy-20261225/` 的網頁原始碼確認存在且欄位正確（外部讀取工具會濾掉 script，之後要驗證請直接看原始碼或用 Google 的 Rich Results Test）。JSON-LD 只在單篇文章頁輸出，首頁、列表頁、關於頁沒有是正常的。剩下只是等 Google 收錄（Search Console 的 `sitemap-0.xml` 提交當下顯示「無法讀取」，多半是待處理）。站主 2026-12-26 決定：同意內容被用於 AI 訓練，`robots.txt` 用 Content Signals 明確寫 `search=yes, ai-input=yes, ai-train=yes`（三項都允許）；文章作者名稱用 **Yonas**（JSON-LD 的 `author`，連到關於頁）。
- 
-**尚未決定：** 首頁要不要有標語（目前沒有）、標籤頁、暗色模式、圖片要不要圖說。
+- 照片用 WebP（quality 85、原始尺寸）；自己放進 `public/images/` 的照片要先轉好。
+- 換圖要用新檔名，不要用同名檔案覆蓋：Astro 的快取會留著舊的寬高。
  
 ## 關於頁文案（2026-12-21 站主定稿）
  
