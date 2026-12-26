@@ -77,7 +77,7 @@
 ### 部署
  
 1. 維持純靜態輸出：不安裝 Astro 的 Cloudflare adapter，不啟用 SSR。
-2. `wrangler.jsonc` 只設定 `assets`，沒有 `main`，除非正在實作下方「之後的功能」。
+2. `wrangler.jsonc` 沒有 `main`（維持只有靜態資源），除非正在實作下方「之後的功能」。`routes`、`workers_dev`、`preview_urls` 是綁網域用的，不要拿掉。
 3. 密鑰一律放 Worker secret，不得寫入 repo。
  
 ## 禁止事項（需要先問過站主）
@@ -191,10 +191,13 @@
 - 文章裡只寫標準語法 `![替代文字](/images/檔名.png)`，一張圖自己一段。不寫 HTML、不指定寬高、不加任何 class。
 - 替代文字要寫清楚圖的內容：它同時是螢幕閱讀器念的文字，也是點圖放大時大圖的說明。
 - 圖檔用原始尺寸存，不要事先放大。小圖在頁面上就是小的，要看細節靠點圖放大。
+- 照片用 WebP（quality 85、原始尺寸），檔案比 PNG 小很多：組電腦那篇的 5 張照片合計從 3.11 MiB 降到 0.28 MiB。後台上傳的點陣圖會自動轉成 WebP（`public/admin/config.yml` 的 `media_libraries`，2026-12-26 加入，尚未實際上傳測試過）；自己放進 `public/images/` 的照片要先轉好。
+- 換圖要用新檔名，不要用同名檔案覆蓋：Astro 的快取會留著舊的寬高。本機可用 `npx astro build --force` 重建。
 
 畫面層怎麼呈現（全部由畫面層處理，文章不用配合）：
 
 - 圖片不放大超過原始尺寸；比內文窄的圖置中，大圖縮到內文寬。樣式在 `src/styles/prose.css` 的 `.prose img`。
+- 寬高與 lazy load 由 `src/lib/markdown-images.mjs` 在 build 時處理（2026-12-26，commit `b796ffa`），文章不用配合：它讀 `public/` 裡的圖檔，替 `<img>` 補上 `width`、`height`，每篇第二張圖起加 `loading="lazy"`。它是 Sätteri 的 hast 外掛，在 `astro.config.mjs` 用 `processor: satteri({ hastPlugins: [markdownImages] })` 掛上；不要改用已 deprecated 的 `markdown.rehypePlugins`，也不要另外安裝 `satteri`（會出現兩個版本）。
 - 每張圖有細框與淡陰影，讓白底截圖在白卡片上看得出邊界；圓角用 `--radius-block`。token：`--color-image-border`（`#C9DDEA`）、`--shadow-image`（`0 8px 24px rgba(15,42,68,0.10)`）、`--image-border-width`。
 - 點圖放大：`src/components/ImageLightbox.astro`，由文章版型 `src/layouts/BlogPost.astro` 載入（關於頁共用這個版型，所以也有），必須放在 `.prose` 外面。用瀏覽器原生 `<dialog>` 的 `showModal()`，不裝套件、不用 Vue island，script 約 700 bytes。
   - 大圖放大到螢幕容得下的大小，最多原圖的 2 倍（`--lightbox-max-zoom`）。尺寸由 CSS 用 container query 單位算，script 只把原圖寬高寫進 CSS variable。

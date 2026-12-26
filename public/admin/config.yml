@@ -14,6 +14,16 @@ backend:
 media_folder: /public/images
 public_folder: /images
 
+# 後台上傳的點陣圖（PNG、JPEG 等）自動轉成 WebP，尺寸不變。
+# 文件：https://sveltiacms.app/en/docs/media/features#image-optimization
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+
 collections:
   - name: posts
     label: 文章
