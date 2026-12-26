@@ -4,7 +4,7 @@ slug: first-20261222
 date: 2026-12-22
 tags:
   - 心情雜談
-description: 第一天文章
+description: 國中用無名小站寫過部落格，後來斷了。2027 年靠 AI 解決最頭痛的 UI，用 Astro、Cloudflare 和 GitHub 重新開張。
 draft: false
 ---
 
