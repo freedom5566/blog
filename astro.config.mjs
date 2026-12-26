@@ -1,8 +1,10 @@
 // @ts-check
 
+import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
 import vue from '@astrojs/vue';
 import { defineConfig, fontProviders } from 'astro/config';
+import { markdownImages } from './src/lib/markdown-images.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -11,6 +13,8 @@ export default defineConfig({
 	markdown: {
 		// 程式碼區塊用 prose.css 的單色樣式，不做語法上色。
 		syntaxHighlight: false,
+		// 替文章圖片補上寬高與 lazy load。
+		processor: satteri({ hastPlugins: [markdownImages] }),
 	},
 	fonts: [
 		{

@@ -121,7 +121,9 @@
  */
 .prose img {
   display: block;
-  max-width: 100%;
+  /* 細框畫在圖片外面，不佔圖片的寬度，小圖才會維持原始像素、不變糊。 */
+  box-sizing: content-box;
+  max-width: calc(100% - 2 * var(--image-border-width));
   height: auto;
   margin-inline: auto;
   border: var(--image-border-width) solid var(--color-image-border);
