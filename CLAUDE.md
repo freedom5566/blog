@@ -5,8 +5,8 @@
 ## 專案位置
  
 - GitHub repo：https://github.com/freedom5566/blog
-- 線上網站：https://blog.freedomthenwhat.com/ （2026-12-25 定案，在 dashboard 綁成 Custom Domain，`wrangler.jsonc` 的 `routes` 也有同一筆）。
-- `*.workers.dev` 網址與 preview URL 已關閉（`wrangler.jsonc` 的 `workers_dev: false`、`preview_urls: false`）。這兩行不要拿掉：deploy 時以設定檔為準，日後若 `routes` 被移除而沒有 `workers_dev: false`，workers.dev 會被重新打開。
+- 線上網站：https://blog.freedomthenwhat.com/ （舊的 `blog.agdaxs5566.workers.dev` 已於 2026-12-25 停用）
+- 自訂網域：**freedomthenwhat.com**（2026-12-25 站主在 Cloudflare Registrar 註冊；對應站名的問句語氣「自由，然後呢」）。部落格網址定案為 **https://blog.freedomthenwhat.com/**（站主決定；根網域保留給以後的產品或入口，目前不綁任何東西）。不要再換，換網址等於搬站。2026-12-25 站主已在 dashboard 把 `blog.freedomthenwhat.com` 加為 `blog` Worker 的 Custom Domain；repo 也已改好（commit `1287b7d`）：Astro 的 `site` 是新網址，`wrangler.jsonc` 有 `routes`（`custom_domain: true`）、`"workers_dev": false`、`"preview_urls": false`；站主決定關掉 `workers.dev` 與 Preview URL。這兩行不要拿掉，要在 `wrangler.jsonc` 設 `"workers_dev": false` 才會持久：只在 dashboard 關，下次 Wrangler 部署會把它重新打開（查自 Cloudflare 文件，2026-12）。Preview URL 要一起關的話，明確寫 `"preview_urls": false`。線上頁面的 canonical、`og:url`、`og:image` 原本指向 `example.com`（Astro 範本的預設 `site`），改 `site` 後已變成新網址（2026-12-25 23:07 以線上的 `/about/` 確認；同時 `blog.agdaxs5566.workers.dev` 已連不上）。其他 Worker 之後各自綁第一層子網域（例如 `tools.`）。SEO（進度第 8 項）的 canonical、sitemap、Open Graph、RSS 都會寫入完整網址，要用這個網域。
 - 站名：**自由以後呢**（2026-12-20 站主決定先用這個，之後可能再調整）。設定在 `src/consts.ts` 的 `SITE_TITLE`。站台描述：「當人不需要煩惱生存，還剩下甚麼」，設定在同一個檔的 `SITE_DESCRIPTION`。考慮過但沒採用：「自由是選擇」（容易被讀成在責怪沒有選擇的人，也容易聯想到傅利曼的《自由選擇》）；備選「有得選」。
  
 ## 目標
@@ -224,6 +224,12 @@
 **Mockup：** https://claude.ai/artifact/9SBGYpSdHmEiTu2TR6tY7x （首頁、文章頁，各有桌機與手機版）。靜態匯出版放在 repo 的 `docs/ui/mockups/`，說明在 `docs/ui/README.md`，VS Code 那邊的 Claude 看的是這一份。
  
 **雲（2026-12-25）：** 試過「加強暈染」與「蓬鬆積雲」兩個版本，站主決定先維持現狀，不改。
+
+**分享圖片（og:image，2026-12-26）：** 全站共用一張 1200×630。站主從四個方向選了「A 天空」：天空漸層、站名大字靠左、下面是站台描述、左下角網址，文字用深藍 `#0F2A44`。設計稿在 https://claude.ai/artifact/J7dM6DUSHXiv3gEf5FDgJS （沒選的是 B 雲卡片、C 提問、D 雲層之上）。已放進 repo 並上線（commit `cff2dc9`）：檔案是 `src/assets/og-default.png`（1200×630，約 280 KB），`BaseHead.astro` 以它為預設圖，並補了 `og:image:width`、`og:image:height`、`og:image:alt`；佔位圖已刪除。
+
+**網站圖示（favicon，2026-12-26）：** 站主喜歡喝茶，選了東方美人茶的意象：一片揉捻後扭轉的茶乾，顏色是著蜒茶的五色（白毫米白 `#F4EFDD`、橄欖綠 `#8E9B52`、金黃 `#D9B348`、赭紅 `#B5533A`、深褐 `#5E3F28`），透明底、深褐外框。定案是設計稿裡的「捲葉 01 加粗」（同一個畫布，沒選的還有另外九個捲葉變化與螺旋葉、五色一朵）。站主明確不要平整的鮮綠色葉子。`favicon.svg` 與 `favicon.ico`（16／32／48）已覆蓋 `public/` 裡的同名檔（commit `b1aa428`），`BaseHead.astro` 不用改。`favicon.svg` 一度帶著下載時被加上的 C2PA metadata，已在 commit `e8623f4` 換回 753 bytes 的乾淨版本；之後更新圖示用貼文字的方式，不要用下載的檔案。
+
+**SEO 進度（第 8 項，2026-12-26 盤點）：** 已完成：Search Console 以「網域」資源登記 `freedomthenwhat.com`（DNS TXT 驗證，那條紀錄不要刪）並提交 `sitemap-index.xml`；分享圖片；網站圖示。commit `e8623f4` 補上其餘項目：`src/pages/robots.txt.ts` 動態產生 `robots.txt`（含 Sitemap 行）、文章頁 `og:type` 為 `article` 並帶 `article:published_time`（台灣時間當天 00:00）、全站 `og:site_name` 與 `og:locale`（`zh_TW`）、文章頁的 Article JSON-LD；作者名稱在 `src/consts.ts` 的 `AUTHOR_NAME`。2026-12-26 21:25 檢查線上：`robots.txt` 與兩篇文章的 Open Graph 標記都已生效；JSON-LD 已由站主貼上 `/blog/pc-diy-20261225/` 的網頁原始碼確認存在且欄位正確（外部讀取工具會濾掉 script，之後要驗證請直接看原始碼或用 Google 的 Rich Results Test）。JSON-LD 只在單篇文章頁輸出，首頁、列表頁、關於頁沒有是正常的。剩下只是等 Google 收錄（Search Console 的 `sitemap-0.xml` 提交當下顯示「無法讀取」，多半是待處理）。站主 2026-12-26 決定：同意內容被用於 AI 訓練，`robots.txt` 用 Content Signals 明確寫 `search=yes, ai-input=yes, ai-train=yes`（三項都允許）；文章作者名稱用 **Yonas**（JSON-LD 的 `author`，連到關於頁）。
  
 **尚未決定：** 首頁要不要有標語（目前沒有）、標籤頁、暗色模式、圖片要不要圖說。
  
@@ -271,5 +277,5 @@
 - [x] 5. 加入 Vue integration
 - [x] 6. 加入 Sveltia CMS（`public/admin/`）
 - [x] 7. 建立 design token 與第一套 theme
-- [ ] 8. SEO 基本設定
-- [ ] 9. 綁定自訂網域
+- [x] 8. SEO 基本設定（2026-12-26 完成）
+- [x] 9. 綁定自訂網域（2026-12-25 完成，先於第 8 項）
