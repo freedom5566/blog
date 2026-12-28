@@ -1,18 +1,37 @@
 ---
-// 標籤膠囊。標籤頁還沒做，所以目前是純文字，不是連結。
+// 標籤膠囊。對照表（src/tags.ts）裡有的標籤連到 /tags/<slug>/；沒有的維持純文字。
+import { getTagSlug } from '../tags';
+
 interface Props {
 	tags: string[];
+	/** 目前所在標籤頁的標籤名稱；這個膠囊會用深色底標出來。 */
+	current?: string;
 }
 
-const { tags } = Astro.props;
+const { tags, current } = Astro.props;
 ---
 
 {
 	tags.length > 0 && (
 		<ul class="tags" aria-label="標籤">
-			{tags.map((tag) => (
-				<li>{tag}</li>
-			))}
+			{tags.map((tag) => {
+				const slug = getTagSlug(tag);
+				return (
+					<li>
+						{slug ? (
+							<a
+								class="pill"
+								href={`/tags/${slug}/`}
+								aria-current={tag === current ? 'page' : undefined}
+							>
+								{tag}
+							</a>
+						) : (
+							<span class="pill">{tag}</span>
+						)}
+					</li>
+				);
+			})}
 		</ul>
 	)
 }
@@ -21,12 +40,15 @@ const { tags } = Astro.props;
 	.tags {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--tag-gap);
+		gap: var(--tag-row-gap) var(--tag-gap);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 	li {
+		display: flex;
+	}
+	.pill {
 		padding: var(--tag-padding);
 		font-size: var(--text-meta);
 		font-weight: var(--weight-medium);
@@ -34,5 +56,30 @@ const { tags } = Astro.props;
 		color: var(--color-tag-text);
 		background: var(--color-surface-tint);
 		border-radius: var(--radius-pill);
+	}
+	a.pill {
+		position: relative;
+		text-decoration: none;
+	}
+	/* 點擊範圍：膠囊外觀不變，上下各延伸到 --control-size（44px）高。 */
+	a.pill::after {
+		content: '';
+		position: absolute;
+		top: 50%;
+		left: 0;
+		right: 0;
+		height: var(--control-size);
+		translate: 0 -50%;
+	}
+	a.pill:hover {
+		background: var(--color-tag-hover-bg);
+	}
+	a.pill[aria-current] {
+		color: var(--color-tag-current-text);
+		background: var(--color-tag-current-bg);
+	}
+	a.pill:focus-visible {
+		outline: var(--focus-ring-width) solid var(--color-focus-ring);
+		outline-offset: var(--focus-ring-offset);
 	}
 </style>

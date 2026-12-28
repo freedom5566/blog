@@ -34,6 +34,10 @@
   --color-link: #A8480C;           /* 陽光橘，白底 5.84:1 */
   --color-link-underline: #D9A679;
   --color-tag-text: #166AA8;       /* 配 surface-tint 4.99:1 */
+  --color-tag-hover-bg: #DAEBF5;   /* 標籤連結 hover 的底，配 tag-text 4.69:1 */
+  --color-tag-current-bg: #166AA8; /* 標籤頁上「目前這個標籤」的底 */
+  --color-tag-current-text: #FFFFFF; /* 配 tag-current-bg 5.74:1 */
+  --color-focus-ring: #0F2A44;     /* 鍵盤聚焦的外框 */
 
   /* 陰影 */
   --shadow-card: 0 12px 32px rgba(15, 42, 68, 0.08);

@@ -1,14 +1,16 @@
 ---
-// 文章卡片：日期、標題、摘要、標籤。首頁與文章列表共用。
+// 文章卡片：日期、標題、摘要、標籤。首頁、文章列表與標籤頁共用。
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from './FormattedDate.astro';
 import TagList from './TagList.astro';
 
 interface Props {
 	post: CollectionEntry<'posts'>;
+	/** 在標籤頁上時，目前這個標籤的名稱（膠囊會用深色底標出來）。 */
+	currentTag?: string;
 }
 
-const { post } = Astro.props;
+const { post, currentTag } = Astro.props;
 const { title, date, description, tags } = post.data;
 ---
 
@@ -19,7 +21,7 @@ const { title, date, description, tags } = post.data;
 	{
 		tags.length > 0 && (
 			<div class="tags">
-				<TagList tags={tags} />
+				<TagList tags={tags} current={currentTag} />
 			</div>
 		)
 	}

@@ -1,0 +1,56 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import PostCard from '../../components/PostCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts } from '../../lib/posts';
+import { getTagSummaries, hasTag } from '../../lib/tags';
+
+export async function getStaticPaths() {
+	// 只替有文章在用的標籤產生頁面；網址用 src/tags.ts 的英文 slug，不用顯示名稱。
+	const [posts, tags] = await Promise.all([getPosts(), getTagSummaries()]);
+	return tags.map(({ name, slug }) => ({
+		params: { tag: slug },
+		// getPosts() 已經是新到舊排序。
+		props: { name, posts: posts.filter((post) => hasTag(post, name)) },
+	}));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { name, posts } = Astro.props;
+---
+
+<BaseLayout title={`標籤：${name}`} description={`「${name}」標籤下的 ${posts.length} 篇文章。`}>
+	<header class="tag-header">
+		<p class="eyebrow">標籤</p>
+		<h1 class="name">{name}</h1>
+		<p class="count">{posts.length} 篇文章</p>
+	</header>
+	{posts.map((post) => <PostCard post={post} currentTag={name} />)}
+</BaseLayout>
+
+<style>
+	.tag-header {
+		padding: var(--card-padding);
+		background: var(--color-surface);
+		border-radius: var(--radius-card);
+		box-shadow: var(--shadow-card);
+	}
+	.eyebrow {
+		margin: 0;
+		font-size: var(--text-meta);
+		color: var(--color-text-muted);
+	}
+	.name {
+		margin: var(--tag-header-title-gap) 0 0;
+		font-size: var(--text-tag-title);
+		line-height: var(--leading-tag-title);
+		font-weight: var(--weight-bold);
+		color: var(--color-heading);
+	}
+	.count {
+		margin: var(--tag-header-count-gap) 0 0;
+		font-size: var(--text-tag-count);
+		color: var(--color-text-muted);
+	}
+</style>
