@@ -43,6 +43,7 @@
 │   ├─ components/         元件（.astro 與 .vue）
 │   ├─ pages/              路由
 │   ├─ theme.ts            目前使用的風格與是否載入特效
+│   ├─ tags.ts             標籤對照表（顯示名稱 → 網址用的英文 slug）
 │   └─ styles/
 │       ├─ tokens.css      design token（與風格無關：字級、版面、間距、形狀）
 │       ├─ base.css        reset 與 body 基礎樣式
@@ -100,6 +101,28 @@
 | 子網域命名 | 只用第一層（`a.example.com`），免費 SSL 憑證不涵蓋更深層。 |
 | SEO | 每頁 title / description、canonical、sitemap、robots.txt、Open Graph、RSS、文章 JSON-LD。 |
  
+## 標籤（2026-12-28 站主定案並已實作）
+
+- 入口是導覽列的「標籤」。不做 `/tags/` 總覽頁；每個標籤各一頁，網址是 `/tags/<slug>/`。
+- 網址不用中文。文章 frontmatter 的 `tags` 只寫顯示名稱（可以是中文）；「顯示名稱 → 英文 slug」的對照表放在 `src/tags.ts`。不為了標籤在 frontmatter 加欄位，也不把 slug 寫進文章。
+- 標籤是固定清單，目前五個：
+
+  | 顯示名稱 | slug |
+  |---|---|
+  | 電腦 | computer |
+  | 網域 | domain |
+  | DIY | diy |
+  | AI | ai |
+  | 心情分享 | mood |
+
+- 新增標籤：先在 `src/tags.ts` 加一行，再到文章使用。名稱要跟文章裡寫的完全一樣（含大小寫）；slug 只用小寫英文、數字與連字號。標籤頁上線後不要改 slug，改了等於換網址。
+- 文章用了對照表沒有的標籤：照樣顯示成純文字，不做連結、不進導覽列，build 時印出 `[tags]` 開頭的警告，但 build 不會失敗。看到警告就是要補對照表或改文章。
+- 沒有已發布文章在用的標籤不產生頁面，也不出現在導覽列。draft 文章不列入、不計入篇數（`npm run dev` 時看得到 draft，所以開發時篇數會比較多，草稿的標籤也會出現警告）。
+- 篇數多的標籤排前面；篇數相同時照 `src/tags.ts` 裡的順序。
+- 整併紀錄：「DNS」併入「網域」（站主不要分這麼細），「PC」改成「電腦」，「心情雜談」改成「心情分享」。`mood` 這個 slug 是 Claude 建議的；`thoughts` 留給之後可能出現的「思考」類標籤。
+- 後台的標籤欄位仍可自由輸入（`public/admin/config.yml` 的 `widget: list`），打了清單外的名稱就會變成上面的警告。要不要改成只能從清單選，站主尚未決定。
+- 程式位置：對照表 `src/tags.ts`；篇數與警告 `src/lib/tags.ts`；標籤頁 `src/pages/tags/[tag].astro`；文章上的小膠囊 `src/components/TagList.astro`；選標籤的大膠囊 `src/components/TagChips.astro`；導覽列 `src/components/Header.astro`。畫面與瀏覽器支援的細節在 `.claude/rules/ui.md` 的「標籤」。
+
 ## 後台登入與寫作流程（2026-12-20 討論）
  
 **文章只存在 GitHub repo。** 線上後台按儲存，是瀏覽器直接對 GitHub 送 commit；Cloudflare 只有 build 出來的成品，永遠跟在 GitHub 後面（儲存 → commit → Workers Builds 重新 build → 網站更新）。
@@ -132,7 +155,7 @@
  
 ## UI 方向（已搬到 `.claude/rules/ui.md`）
 
-UI（theme「sky」的色票、首頁與文章頁排版、連結顏色、手機版、mockup）、文章圖片、分享圖片（og:image）、網站圖示（favicon）、SEO 進度的決策都在 `.claude/rules/ui.md`。動到這些之前先讀那個檔。
+UI（theme「sky」的色票、首頁與文章頁排版、連結顏色、手機版、mockup）、標籤的畫面、文章圖片、分享圖片（og:image）、網站圖示（favicon）、SEO 進度的決策都在 `.claude/rules/ui.md`。動到這些之前先讀那個檔。
 
 它是 path-scoped rule：Claude Code 用 Read、Write、Edit 開到符合它 `paths` 的檔案時才會自動載入；用 shell 指令改檔（例如 `sed -i`）不會觸發，要自己先讀。
 
@@ -187,3 +210,4 @@ UI（theme「sky」的色票、首頁與文章頁排版、連結顏色、手機�
 - [x] 7. 建立 design token 與第一套 theme
 - [x] 8. SEO 基本設定（2026-12-26 完成）
 - [x] 9. 綁定自訂網域（2026-12-25 完成，先於第 8 項）
+- [x] 10. 標籤：標籤頁、膠囊連結、導覽列的「標籤」（2026-12-28 完成）

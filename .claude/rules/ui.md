@@ -103,6 +103,45 @@ paths:
 - 導覽列收成站名加一個選單按鈕，點開後是搜尋框和四個連結直排。
 - 卡片左右各留 16px，圓角縮為 20px。
  
+**標籤（2026-12-28 定案並已實作；清單、對照表與規則見 CLAUDE.md 的「標籤」）**
+
+標籤頁 `/tags/<slug>/`：
+
+- 最上面一張小白卡：小字「標籤」、大字標籤名稱（桌機 32px、手機 28px）、「N 篇文章」。下面沿用首頁的文章卡片（`PostCard.astro`），新的在前。
+- 卡片上「目前這個標籤」的膠囊是深藍底白字（`#166AA8` 配白字，5.74:1），並帶 `aria-current="page"`；其他維持淺藍底。token：`--color-tag-current-bg`、`--color-tag-current-text`。
+
+文章卡片與文章頁的膠囊（`TagList.astro`）：
+
+- 對照表裡有的標籤是連結，連到標籤頁；沒有的是純文字。
+- 膠囊外觀沒有變大。點擊範圍用連結的 `::after` 向上下延伸到 44px（`--control-size`），不影響版面。
+- 試過但不採用：把每一列撐高到 44px 再用負 margin 收回。每張卡片會多出約 0.4px，累積到第四張卡片就位移 1px（跟線上版逐像素比對抓到的）。
+- hover 的底色是 `#DAEBF5`（`--color-tag-hover-bg`，配標籤字 4.69:1）。mockup 用的 `#D2E7F2` 只有 4.49:1，沒過 AA，不要改回去。
+
+導覽列的「標籤」（桌機，`Header.astro`）：
+
+- 是真的 `<button>`，文字後面有朝下的小箭頭（inline SVG），打開時箭頭轉向。排在「文章」後面。
+- 懸浮視窗用瀏覽器原生的 Popover API（`popover` 與 `popovertarget`），這部分沒有 JavaScript。點視窗外或按 Esc 會關閉；不是 modal、沒有遮罩、不鎖住背後的頁面；按鈕的展開狀態由瀏覽器告訴輔助科技。
+- 外觀：白底、圓角 16px（`--radius-popover`）、陰影比卡片重（`--shadow-popover`：`0 12px 32px rgba(15,42,68,0.22)`）、寬 340px（`--popover-width`）。
+- 內容：一行小字「選一個標籤」，下面是膠囊（`TagChips.astro`），每個是「名稱 + 篇數」，高 44px。人在某個標籤頁時，那個膠囊是深藍底白字並帶 `aria-current="page"`。
+- 定位有兩層：
+  - 後備（所有瀏覽器）：固定位置，在導覽列下方（`--popover-fallback-top`，77px）、右緣對齊導覽列內容的右緣。導覽列的高度有變時要跟著調這個 token。
+  - 支援 anchor positioning 的瀏覽器：用 `@supports` 包一層 `position-area: bottom span-left`，視窗貼在按鈕正下方、右緣對齊按鈕。用 `popovertarget` 連起來的按鈕是隱含的 anchor，不用寫 `anchor-name` 或 `position-anchor`。
+- 瀏覽器支援（2026-12-28 查 MDN）：Popover API 是 Baseline 2025（2025 年 1 月起）；`position-area` 是 Baseline 2026（2026 年 1 月起）；`position-anchor` 的頁面寫 2026 年 9 月起。因為只用到 `position-area` 加隱含 anchor，而且有後備，沒有用到 `position-anchor`。
+- 不要對 `.tag-popover` 設 `display`：關著的時候是靠瀏覽器預設的 `display: none` 隱藏。
+- 開合過場 150ms（淡入加一點位移），包在 `prefers-reduced-motion: no-preference` 裡；關閉的淡出在不支援 `overlay` 過場的瀏覽器會直接關掉。
+- 導覽列在 build 時用 `getTagSummaries()`（裡面是 `getCollection()`）取得標籤。Astro 文件沒有寫一般元件裡能不能呼叫，實際 build 驗證可以。
+
+手機版（640px 以下）：
+
+- 選單展開後，「標籤」是一行小標，膠囊直接排在下面，不再多彈一層。
+- 同一組膠囊在 HTML 裡有兩份（懸浮視窗一份、手機選單一份），CSS 依寬度只顯示其中一份。原因：popover 一被打開就會進 top layer，沒辦法只靠 CSS 讓同一份留在選單裡。
+
+跟 mockup 的差異與沒做的事：
+
+- Mockup：`docs/ui/mockups/tags-mockup.html`（三個畫面：首頁開著懸浮視窗、標籤頁、手機選單）。它的外框跟實際網站不同（白字導覽列、較深的天空、760px 寬的導覽列、卡片 padding、手機選單的分隔線）；站主決定只取標籤相關的部分，其餘沿用現有網站。
+- mockup 在標籤頁上把導覽列的「標籤」加了底線；現有導覽列的其他連結沒有「目前頁」的樣式，所以這次沒有加。
+- 驗證方式：headless Chrome 實測（點開、Esc、點視窗外、鍵盤 Enter 與 Tab、拿掉 `@supports` 規則看後備定位、點膠囊跳頁、390px 手機選單、點擊範圍 44px）。Safari 與 Firefox 沒有實測。
+
 **Mockup：** https://claude.ai/artifact/9SBGYpSdHmEiTu2TR6tY7x （首頁、文章頁，各有桌機與手機版）。靜態匯出版放在 repo 的 `docs/ui/mockups/`，說明在 `docs/ui/README.md`，VS Code 那邊的 Claude 看的是這一份。
  
 **雲（2026-12-25）：** 試過「加強暈染」與「蓬鬆積雲」兩個版本，站主決定先維持現狀，不改。
@@ -113,4 +152,4 @@ paths:
 
 **SEO 進度（第 8 項，2026-12-26 盤點）：** 已完成：Search Console 以「網域」資源登記 `freedomthenwhat.com`（DNS TXT 驗證，那條紀錄不要刪）並提交 `sitemap-index.xml`；分享圖片；網站圖示。commit `e8623f4` 補上其餘項目：`src/pages/robots.txt.ts` 動態產生 `robots.txt`（含 Sitemap 行）、文章頁 `og:type` 為 `article` 並帶 `article:published_time`（台灣時間當天 00:00）、全站 `og:site_name` 與 `og:locale`（`zh_TW`）、文章頁的 Article JSON-LD；作者名稱在 `src/consts.ts` 的 `AUTHOR_NAME`。2026-12-26 21:25 檢查線上：`robots.txt` 與兩篇文章的 Open Graph 標記都已生效；JSON-LD 已由站主貼上 `/blog/pc-diy-20261225/` 的網頁原始碼確認存在且欄位正確（外部讀取工具會濾掉 script，之後要驗證請直接看原始碼或用 Google 的 Rich Results Test）。JSON-LD 只在單篇文章頁輸出，首頁、列表頁、關於頁沒有是正常的。剩下只是等 Google 收錄（Search Console 的 `sitemap-0.xml` 提交當下顯示「無法讀取」，多半是待處理）。站主 2026-12-26 決定：同意內容被用於 AI 訓練，`robots.txt` 用 Content Signals 明確寫 `search=yes, ai-input=yes, ai-train=yes`（三項都允許）；文章作者名稱用 **Yonas**（JSON-LD 的 `author`，連到關於頁）。
  
-**尚未決定：** 首頁要不要有標語（目前沒有）、標籤頁、暗色模式、圖片要不要圖說。
+**尚未決定：** 首頁要不要有標語（目前沒有）、暗色模式、圖片要不要圖說。

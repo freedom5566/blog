@@ -4,6 +4,7 @@
 
 - `mockups/home-desktop.html`、`mockups/post-desktop.html`：首頁與文章頁，桌機寬度。
 - `mockups/home-mobile.html`、`mockups/post-mobile.html`：同兩頁的手機版（390px），右上按鈕可以開合選單。
+- `mockups/tags-mockup.html`：標籤功能（首頁開著懸浮視窗、標籤頁、手機選單）。這一份是打包過的檔案，要開 JavaScript 才看得到；它的外框（導覽列顏色、天空、卡片 padding）跟實際網站不同，只取標籤相關的部分，說明在 `.claude/rules/ui.md` 的「標籤」。
 - 直接用瀏覽器開就能看。
 
 ## 怎麼用這些參考稿
