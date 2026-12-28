@@ -78,7 +78,7 @@
 ### 部署
  
 1. 維持純靜態輸出：不安裝 Astro 的 Cloudflare adapter，不啟用 SSR。
-2. `wrangler.jsonc` 沒有 `main`（維持只有靜態資源），除非正在實作下方「之後的功能」。`routes`、`workers_dev`、`preview_urls` 是綁網域用的，不要拿掉。
+2. `wrangler.jsonc` 沒有 `main`（維持只有靜態資源），除非正在實作下方「之後的功能」。`routes`、`workers_dev`、`preview_urls` 是綁網域用的，不要拿掉。`assets.not_found_handling` 是自訂 404 頁用的，也不要拿掉（見「自訂 404 頁」）。
 3. 密鑰一律放 Worker secret，不得寫入 repo。
  
 ## 禁止事項（需要先問過站主）
@@ -122,6 +122,16 @@
 - 整併紀錄：「DNS」併入「網域」（站主不要分這麼細），「PC」改成「電腦」，「心情雜談」改成「心情分享」。`mood` 這個 slug 是 Claude 建議的；`thoughts` 留給之後可能出現的「思考」類標籤。
 - 後台的標籤欄位仍可自由輸入（`public/admin/config.yml` 的 `widget: list`），打了清單外的名稱就會變成上面的警告。要不要改成只能從清單選，站主尚未決定。
 - 程式位置：對照表 `src/tags.ts`；篇數與警告 `src/lib/tags.ts`；標籤頁 `src/pages/tags/[tag].astro`；文章上的小膠囊 `src/components/TagList.astro`；選標籤的大膠囊 `src/components/TagChips.astro`；導覽列 `src/components/Header.astro`。畫面與瀏覽器支援的細節在 `.claude/rules/ui.md` 的「標籤」。
+
+## 自訂 404 頁（2026-12-28 實作並已上線，commit `31831fb`）
+
+- 頁面是 `src/pages/404.astro`，build 成 `dist/404.html`（不是 `dist/404/index.html`）。沿用共用版型，一張白卡，樣式比照標籤頁最上面的小卡。文案是直接寫在那個檔裡的純文字，站主之後可能會改，不要拆成多個元件。
+- `wrangler.jsonc` 的 `assets` 有 `"not_found_handling": "404-page"`：不存在的網址由 Cloudflare 送出 `404.html` 的內容，狀態碼仍是 404。沒有這行時回的是沒有內容的 404，讀者看到的是瀏覽器內建的錯誤頁。這個設定不需要 `main`，靜態資源的請求免費。
+- `/tags/` 沒有總覽頁，直接顯示這張 404 頁。不要為它加 `_redirects`（站主決定）。
+- 404 頁有 `<meta name="robots" content="noindex">`、沒有 canonical：`BaseLayout` 與 `BaseHead` 的 `noindex` 選項。之後有其他不想被收錄的頁面也用這個選項。
+- `@astrojs/sitemap` 會自動排除 404 頁，不用另外寫 `filter`（看 build 出來的 `sitemap-0.xml` 確認的）。
+- 2026-12-28 部署後在線上確認：`/tags/`、`/abc/`、`/blog/no-such-post/` 等不存在的網址都回 404 並顯示自訂頁；首頁、文章頁、`/tags/computer/`、`/rss.xml`、`robots.txt` 正常回 200。直接開 `/404` 會回 200 並顯示同一頁，`/404.html` 與 `/404/` 會 307 轉到 `/404`；這是 Cloudflare 預設的 `html_handling`，因為有 noindex 且不在 sitemap，不用處理。
+- 這個設定在本機沒辦法測（專案沒有裝 wrangler，`npm run preview` 不會套用），改了要部署後才看得到。
 
 ## 後台登入與寫作流程（2026-12-20 討論）
  
@@ -211,3 +221,4 @@ UI（theme「sky」的色票、首頁與文章頁排版、連結顏色、手機�
 - [x] 8. SEO 基本設定（2026-12-26 完成）
 - [x] 9. 綁定自訂網域（2026-12-25 完成，先於第 8 項）
 - [x] 10. 標籤：標籤頁、膠囊連結、導覽列的「標籤」（2026-12-28 完成）
+- [x] 11. 自訂 404 頁（2026-12-28 完成）
