@@ -53,6 +53,12 @@ const currentTagSlug = pathname.match(/^\/tags\/([^/]+)\//)?.[1];
 						<p id="tag-popover-title" class="tag-popover-title">選一個標籤</p>
 						<TagChips tags={tags} currentSlug={currentTagSlug} />
 					</div>
+					{/* 手機：選單裡「標籤」那一列底下直接排出膠囊，不再多彈一層。
+					    同一組膠囊在 HTML 裡有兩份，CSS 依寬度只顯示其中一份。 */}
+					<div class="menu-tags">
+						<p id="menu-tags-label" class="menu-tags-label">標籤</p>
+						<TagChips tags={tags} currentSlug={currentTagSlug} labelledby="menu-tags-label" />
+					</div>
 				</>
 			)
 		}
@@ -175,6 +181,10 @@ const currentTagSlug = pathname.match(/^\/tags\/([^/]+)\//)?.[1];
 		font-size: var(--text-chip-count);
 		color: var(--color-text-muted);
 	}
+	/* 手機選單用的那一份膠囊，桌機不顯示。 */
+	.menu-tags {
+		display: none;
+	}
 
 	/* 開合過場。關閉時的淡出需要 display 與 overlay 的 allow-discrete 過場；
 	   不支援的瀏覽器會直接關掉，不影響功能。 */
@@ -247,10 +257,20 @@ const currentTagSlug = pathname.match(/^\/tags\/([^/]+)\//)?.[1];
 		.nav a {
 			padding: var(--menu-link-padding);
 		}
-		/* 手機選單不用懸浮視窗。 */
+		/* 手機選單不用懸浮視窗：「標籤」是一行小標，膠囊直接排在下面。 */
 		.tags-button,
 		.tag-popover {
 			display: none;
+		}
+		.menu-tags {
+			display: block;
+			padding: var(--menu-link-padding);
+		}
+		.menu-tags-label {
+			margin: 0 0 var(--menu-tags-gap);
+			font-size: var(--text-nav);
+			font-weight: var(--weight-medium);
+			color: var(--color-heading);
 		}
 	}
 </style>

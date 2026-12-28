@@ -62,6 +62,7 @@
   --menu-padding: 16px;            /* 手機選單 */
   --menu-gap: 4px;
   --menu-link-padding: 11px 8px;
+  --menu-tags-gap: 8px;            /* 手機選單：「標籤」小標到膠囊 */
 
   /* 元件內的間距 */
   --control-size: 44px;            /* 按鈕、輸入框的高度（觸控目標） */
