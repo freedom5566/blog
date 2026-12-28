@@ -13,6 +13,9 @@
     }
   ],
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    // 不存在的網址送出 dist/404.html（src/pages/404.astro），狀態碼仍是 404。
+    // 沒有這行時回的是沒有內容的 404，讀者看到的是瀏覽器內建的錯誤頁。
+    "not_found_handling": "404-page"
   }
 }

@@ -20,6 +20,8 @@ interface Props {
 	imageAlt?: string;
 	/** 文章的發佈日期。有給就當作文章頁：og:type 用 article，並輸出 Article 的 JSON-LD。 */
 	publishedTime?: Date;
+	/** 不讓搜尋引擎收錄這一頁（例如 404 頁）：輸出 robots noindex，並省略 canonical。 */
+	noindex?: boolean;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -30,6 +32,7 @@ const {
 	image = FallbackImage,
 	imageAlt = FALLBACK_IMAGE_ALT,
 	publishedTime,
+	noindex = false,
 } = Astro.props;
 const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${SITE_TITLE}｜${title}`;
 const imageURL = new URL(image.src, Astro.url);
@@ -71,8 +74,8 @@ const articleJsonLd = published && {
 
 <Font cssVariable="--font-noto-sans-tc" />
 
-<!-- Canonical URL -->
-<link rel="canonical" href={canonicalURL} />
+<!-- Canonical URL（noindex 的頁面不輸出，改成請搜尋引擎不要收錄） -->
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
 
 <!-- Primary Meta Tags -->
 <title>{pageTitle}</title>

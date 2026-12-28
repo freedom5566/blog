@@ -1,0 +1,66 @@
+---
+// 自訂 404 頁。build 成 dist/404.html；
+// wrangler.jsonc 的 assets.not_found_handling: "404-page" 讓 Cloudflare 對不存在的網址送出這一頁（狀態碼仍是 404）。
+// 文案直接改下面的文字就好。
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title="找不到這一頁"
+	description="這個網址沒有內容，可能是連結打錯了，或是頁面已經不在。"
+	noindex
+>
+	<section class="card">
+		<p class="eyebrow">404</p>
+		<h1 class="title">找不到這一頁</h1>
+		<p class="text">這個網址沒有內容，可能是連結打錯了，或是頁面已經不在。</p>
+		<p class="links">
+			<a href="/">回首頁</a>
+			<a href="/blog/">看全部文章</a>
+		</p>
+	</section>
+</BaseLayout>
+
+<style>
+	/* 樣式比照標籤頁最上面的小卡（src/pages/tags/[tag].astro）。 */
+	.card {
+		padding: var(--card-padding);
+		background: var(--color-surface);
+		border-radius: var(--radius-card);
+		box-shadow: var(--shadow-card);
+	}
+	.eyebrow {
+		margin: 0;
+		font-size: var(--text-meta);
+		color: var(--color-text-muted);
+	}
+	.title {
+		margin: var(--tag-header-title-gap) 0 0;
+		font-size: var(--text-tag-title);
+		line-height: var(--leading-tag-title);
+		font-weight: var(--weight-bold);
+		color: var(--color-heading);
+	}
+	.text {
+		margin: var(--tag-header-count-gap) 0 0;
+		font-size: var(--text-tag-count);
+		color: var(--color-text-muted);
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 var(--card-gap);
+		margin: var(--card-excerpt-gap) 0 0;
+	}
+	/* 文字連結：陽光橘加細底線，跟首頁的「查看全部文章」一樣。 */
+	.links a {
+		font-size: var(--text-link);
+		font-weight: var(--weight-medium);
+		color: var(--color-link);
+		text-decoration: underline var(--link-underline-width) var(--color-link-underline);
+		text-underline-offset: var(--link-underline-offset);
+	}
+	.links a:hover {
+		text-decoration-color: currentColor;
+	}
+</style>

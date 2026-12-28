@@ -12,15 +12,22 @@ interface Props {
 	description: string;
 	/** 只有文章頁會給，原樣交給 <BaseHead />。 */
 	publishedTime?: Date;
+	/** 不讓搜尋引擎收錄這一頁（例如 404 頁），原樣交給 <BaseHead />。 */
+	noindex?: boolean;
 }
 
-const { title, description, publishedTime } = Astro.props;
+const { title, description, publishedTime, noindex } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="zh-Hant" data-theme={THEME.name}>
 	<head>
-		<BaseHead title={title} description={description} publishedTime={publishedTime} />
+		<BaseHead
+			title={title}
+			description={description}
+			publishedTime={publishedTime}
+			noindex={noindex}
+		/>
 	</head>
 	<body>
 		<div class="page">
