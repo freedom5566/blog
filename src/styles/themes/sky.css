@@ -42,4 +42,5 @@
   /* 陰影 */
   --shadow-card: 0 12px 32px rgba(15, 42, 68, 0.08);
   --shadow-image: 0 8px 24px rgba(15, 42, 68, 0.10);   /* 內文圖片 */
+  --shadow-popover: 0 12px 32px rgba(15, 42, 68, 0.22); /* 懸浮視窗，比卡片重 */
 }

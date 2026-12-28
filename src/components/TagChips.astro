@@ -1,0 +1,81 @@
+---
+// 「選標籤」用的膠囊：名稱加篇數，連到 /tags/<slug>/。
+// 導覽列的懸浮視窗與手機選單共用；文章卡片上的小膠囊是 TagList.astro。
+import type { TagSummary } from '../lib/tags';
+
+interface Props {
+	tags: TagSummary[];
+	/** 目前所在標籤頁的 slug；這個膠囊會用深色底標出來。 */
+	currentSlug?: string;
+	/** 說明這組膠囊的元素 id（給螢幕閱讀器）。 */
+	labelledby?: string;
+}
+
+const { tags, currentSlug, labelledby } = Astro.props;
+---
+
+<ul class="chips" aria-labelledby={labelledby}>
+	{
+		tags.map(({ name, slug, count }) => (
+			<li>
+				<a
+					class="chip"
+					href={`/tags/${slug}/`}
+					aria-current={slug === currentSlug ? 'page' : undefined}
+				>
+					{name}
+					<span class="count">
+						{count}
+						<span class="sr-only">篇</span>
+					</span>
+				</a>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--tag-gap);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	li {
+		display: flex;
+	}
+	.chip {
+		display: flex;
+		align-items: center;
+		gap: var(--chip-inner-gap);
+		min-height: var(--control-size);
+		padding: 0 var(--chip-padding-x);
+		font-size: var(--text-chip);
+		font-weight: var(--weight-medium);
+		color: var(--color-tag-text);
+		text-decoration: none;
+		background: var(--color-surface-tint);
+		border-radius: var(--radius-pill);
+	}
+	.count {
+		font-size: var(--text-chip-count);
+		font-weight: var(--weight-regular);
+		color: var(--color-text-muted);
+	}
+	.chip:hover {
+		background: var(--color-tag-hover-bg);
+	}
+	.chip[aria-current],
+	.chip[aria-current] .count {
+		color: var(--color-tag-current-text);
+	}
+	.chip[aria-current] {
+		background: var(--color-tag-current-bg);
+	}
+	.chip:focus-visible {
+		outline: var(--focus-ring-width) solid var(--color-focus-ring);
+		outline-offset: var(--focus-ring-offset);
+	}
+</style>

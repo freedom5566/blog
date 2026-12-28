@@ -28,6 +28,8 @@
   --text-h3: 21px;
   --text-h2: 26px;
   --text-post-title: 36px;
+  --text-chip: 16px;               /* 選標籤的膠囊（導覽列的懸浮視窗、手機選單） */
+  --text-chip-count: 14px;         /* 膠囊裡的篇數、懸浮視窗的小字 */
   --text-tag-count: 16px;          /* 標籤頁：N 篇文章 */
   --text-tag-title: 32px;          /* 標籤頁：標籤名稱 */
 
@@ -66,11 +68,15 @@
   --icon-size: 20px;
   --nav-gap: 8px;
   --nav-link-padding: 10px 14px;
+  --nav-button-gap: 4px;           /* 「標籤」按鈕：文字到箭頭 */
+  --chevron-size: 16px;
   --brand-padding: 10px 0;
   --header-gap: 12px;
   --tag-gap: 8px;
   --tag-row-gap: 10px;             /* 標籤換行時的列距：膠囊高約 34px，加起來約等於點擊範圍的 44px */
   --tag-padding: 6px 14px;
+  --chip-inner-gap: 8px;           /* 選標籤的膠囊：名稱到篇數 */
+  --chip-padding-x: 16px;
   --tag-header-title-gap: 2px;     /* 標籤頁：小字到標籤名稱 */
   --tag-header-count-gap: 6px;     /* 標籤頁：標籤名稱到篇數 */
   --focus-ring-width: 3px;         /* 鍵盤聚焦的外框 */
@@ -101,6 +107,18 @@
   --radius-pill: 999px;
   --divider-width: 1px;
   --image-border-width: 1px;       /* 內文圖片的細框 */
+
+  /* 導覽列「標籤」的懸浮視窗 */
+  --radius-popover: 16px;
+  --popover-width: 340px;
+  --popover-padding: 16px;
+  --popover-title-gap: 8px;        /* 「選一個標籤」到膠囊 */
+  --popover-gap: 8px;              /* 按鈕到視窗 */
+  /* 不支援 anchor positioning 時視窗的 top：導覽列那一列的下緣加 --popover-gap。
+     導覽列的高度有變（--header-padding-y、站名或連結的字級）時要跟著調。 */
+  --popover-fallback-top: 77px;
+  --popover-duration: 150ms;       /* 開合過場 */
+  --popover-shift: -4px;           /* 開合時視窗的起始位移 */
 
   /* 點圖放大（ImageLightbox） */
   --lightbox-padding: 24px;        /* 大圖與螢幕邊緣的距離 */

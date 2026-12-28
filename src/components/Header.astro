@@ -1,15 +1,22 @@
 ---
 import { SITE_TITLE } from '../consts';
+import { getTagSummaries } from '../lib/tags';
+import TagChips from './TagChips.astro';
 
-// 「標籤」和「搜尋」等頁面與功能做好後再加回來（見 .claude/rules/ui.md 的 UI 方向）。
-const links = [
-	{ href: '/blog/', label: '文章' },
+// 「搜尋」等功能做好後再加回來（見 .claude/rules/ui.md 的 UI 方向）。
+// 「標籤」不是連結，排在「文章」後面：桌機是按鈕加懸浮視窗，手機是選單裡直接排出膠囊。
+const postsLink = { href: '/blog/', label: '文章' };
+const restLinks = [
 	{ href: '/about/', label: '關於' },
 	{ href: '/rss.xml', label: 'RSS 訂閱' },
 ];
 
 const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const isCurrent = (href: string) => href !== '/rss.xml' && pathname.startsWith(href);
+
+// 有文章在用的標籤（build 時算好）。一個都沒有時，整個「標籤」不顯示。
+const tags = await getTagSummaries();
+const currentTagSlug = pathname.match(/^\/tags\/([^/]+)\//)?.[1];
 ---
 
 <header class="header">
@@ -28,8 +35,29 @@ const isCurrent = (href: string) => href !== '/rss.xml' && pathname.startsWith(h
 		</button>
 	</div>
 	<nav id="site-nav" class="nav" aria-label="主選單">
+		<a href={postsLink.href} aria-current={isCurrent(postsLink.href) ? 'page' : undefined}>
+			{postsLink.label}
+		</a>
 		{
-			links.map(({ href, label }) => (
+			tags.length > 0 && (
+				<>
+					{/* 桌機：按鈕加懸浮視窗。用瀏覽器原生的 Popover API，不需要 JavaScript；
+					    點視窗外或按 Esc 會關閉，按鈕的展開狀態由瀏覽器告訴輔助科技。 */}
+					<button class="tags-button" type="button" popovertarget="tag-popover">
+						標籤
+						<svg class="chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+							<path d="M4 6l4 4 4-4" />
+						</svg>
+					</button>
+					<div id="tag-popover" class="tag-popover" popover role="group" aria-labelledby="tag-popover-title">
+						<p id="tag-popover-title" class="tag-popover-title">選一個標籤</p>
+						<TagChips tags={tags} currentSlug={currentTagSlug} />
+					</div>
+				</>
+			)
+		}
+		{
+			restLinks.map(({ href, label }) => (
 				<a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
 					{label}
 				</a>
@@ -82,16 +110,97 @@ const isCurrent = (href: string) => href !== '/rss.xml' && pathname.startsWith(h
 		align-items: center;
 		gap: var(--nav-gap);
 	}
-	.nav a {
+	.nav a,
+	.tags-button {
 		padding: var(--nav-link-padding);
 		font-size: var(--text-nav);
 		font-weight: var(--weight-medium);
 		color: var(--color-heading);
 		text-decoration: none;
 	}
+	.tags-button {
+		display: flex;
+		align-items: center;
+		gap: var(--nav-button-gap);
+		margin: 0;
+		border: 0;
+		background: none;
+		font-family: inherit;
+		line-height: inherit;
+		cursor: pointer;
+	}
+	.chevron {
+		width: var(--chevron-size);
+		height: var(--chevron-size);
+	}
+	.tags-button:has(+ .tag-popover:popover-open) .chevron {
+		rotate: 180deg;
+	}
 	.brand:hover,
-	.nav a:hover {
+	.nav a:hover,
+	.tags-button:hover {
 		text-decoration: underline;
+	}
+
+	/*
+	 * 懸浮視窗。開著的 popover 在 top layer，定位不受 .header 影響：
+	 * 預設（後備）是固定位置，在導覽列下方、右緣對齊導覽列內容的右緣；
+	 * 支援 anchor positioning 的瀏覽器改成貼在「標籤」按鈕正下方、右緣對齊按鈕。
+	 * 不要在這裡設 display：關著的時候靠瀏覽器預設的 display: none 隱藏。
+	 */
+	.tag-popover {
+		position: absolute;
+		inset: auto;
+		top: var(--popover-fallback-top);
+		right: max(var(--page-gutter), calc((100% - var(--nav-width)) / 2));
+		width: min(var(--popover-width), calc(100% - 2 * var(--page-gutter)));
+		margin: 0;
+		padding: var(--popover-padding);
+		border: 0;
+		color: var(--color-heading);
+		background: var(--color-surface);
+		border-radius: var(--radius-popover);
+		box-shadow: var(--shadow-popover);
+	}
+	@supports (position-area: bottom span-left) {
+		/* 用 popovertarget 連起來的按鈕就是 popover 的隱含 anchor，不用另外寫 anchor-name。 */
+		.tag-popover {
+			inset: auto;
+			position-area: bottom span-left;
+			margin-top: var(--popover-gap);
+		}
+	}
+	.tag-popover-title {
+		margin: 0 0 var(--popover-title-gap);
+		font-size: var(--text-chip-count);
+		color: var(--color-text-muted);
+	}
+
+	/* 開合過場。關閉時的淡出需要 display 與 overlay 的 allow-discrete 過場；
+	   不支援的瀏覽器會直接關掉，不影響功能。 */
+	@media (prefers-reduced-motion: no-preference) {
+		.chevron {
+			transition: rotate var(--popover-duration) ease;
+		}
+		.tag-popover {
+			opacity: 0;
+			translate: 0 var(--popover-shift);
+			transition:
+				opacity var(--popover-duration) ease,
+				translate var(--popover-duration) ease,
+				display var(--popover-duration) allow-discrete,
+				overlay var(--popover-duration) allow-discrete;
+		}
+		.tag-popover:popover-open {
+			opacity: 1;
+			translate: 0 0;
+		}
+		@starting-style {
+			.tag-popover:popover-open {
+				opacity: 0;
+				translate: 0 var(--popover-shift);
+			}
+		}
 	}
 
 	@media (max-width: 640px) {
@@ -137,6 +246,11 @@ const isCurrent = (href: string) => href !== '/rss.xml' && pathname.startsWith(h
 		}
 		.nav a {
 			padding: var(--menu-link-padding);
+		}
+		/* 手機選單不用懸浮視窗。 */
+		.tags-button,
+		.tag-popover {
+			display: none;
 		}
 	}
 </style>
