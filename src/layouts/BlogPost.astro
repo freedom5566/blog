@@ -40,6 +40,8 @@ const { title, description, date, tags = [], prev, next } = Astro.props;
 		<div class="prose">
 			<slot />
 		</div>
+		{/* 內文下方、同一張卡片裡的附加區塊。文章頁沒有用；關於頁放聯絡區。 */}
+		<slot name="after-prose" />
 	</article>
 	<PostPager prev={prev} next={next} />
 	<ImageLightbox />

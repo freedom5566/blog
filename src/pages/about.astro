@@ -1,5 +1,6 @@
 ---
 import { getEntry, render } from 'astro:content';
+import EmailContact from '../components/EmailContact.astro';
 import Layout from '../layouts/BlogPost.astro';
 
 // 內容在 content/pages/about.md，可以從後台的「頁面 › 關於」編輯。
@@ -12,4 +13,5 @@ const { Content } = await render(page);
 
 <Layout title={page.data.title} description={page.data.description}>
 	<Content />
+	<EmailContact slot="after-prose" />
 </Layout>

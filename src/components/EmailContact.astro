@@ -1,0 +1,152 @@
+---
+// 關於頁結尾的 email 聯絡區：一條分隔線、一行文案、地址與複製按鈕。
+// 只在關於頁使用（pages/about.astro 放進 BlogPost 版型的 after-prose slot）。
+//
+// 地址是一般文字，不做成連結、不用 mailto:（站主不要點了跳出郵件程式）。
+//
+// 網站前面有 Cloudflare，它的 Email Address Obfuscation 可能會改寫 HTML 裡的 email，
+// 再用它自己的 script 還原。所以：
+// - 地址只放在文字節點，不放進任何屬性（data-*、aria-label、title 都不要）。
+// - script 不 import 地址，點擊當下才讀畫面上那個元素的 textContent。
+//
+// 沒有 JavaScript 時按鈕沒有作用，所以預設 hidden，由 script 啟用後才顯示。
+import { CONTACT_EMAIL } from '../consts';
+---
+
+<section class="contact" aria-label="聯絡方式">
+	<p class="lead">歡迎聯絡我：</p>
+	<div class="row">
+		<span class="address">{CONTACT_EMAIL}</span>
+		<button class="copy" type="button" aria-label="複製 email 地址" hidden>
+			<svg class="icon icon-copy" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<rect x="7" y="7" width="10" height="10" rx="2"></rect>
+				<path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path>
+			</svg>
+			<svg class="icon icon-done" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M4 10.5l4 4 8-9"></path>
+			</svg>
+		</button>
+		<span class="status" aria-live="polite"></span>
+	</div>
+</section>
+
+<script>
+	const contact = document.querySelector<HTMLElement>('.contact');
+	const address = contact?.querySelector<HTMLElement>('.address');
+	const button = contact?.querySelector<HTMLButtonElement>('.copy');
+	const status = contact?.querySelector<HTMLElement>('.status');
+
+	if (address && button && status) {
+		// 勾勾與「已複製」顯示多久。
+		const DONE_MS = 2000;
+		// 讀到的文字要長得像 email 才複製：Cloudflare 的還原 script 沒跑的話，
+		// 畫面上會是「[email protected]」，不能把它寫進剪貼簿。
+		const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+		let timer: number | undefined;
+
+		const reset = () => {
+			window.clearTimeout(timer);
+			delete button.dataset.copied;
+			status.textContent = '';
+		};
+
+		button.addEventListener('click', async () => {
+			reset();
+			const text = (address.textContent ?? '').trim();
+			try {
+				if (!EMAIL.test(text)) throw new Error('畫面上的文字不是 email 地址');
+				// 不是安全環境（非 HTTPS、非 localhost）時 navigator.clipboard 不存在，一樣走 catch。
+				await navigator.clipboard.writeText(text);
+			} catch {
+				// 複製失敗：選取地址，讓讀者可以直接按複製。失敗的提示留到下次點擊。
+				window.getSelection()?.selectAllChildren(address);
+				status.textContent = '複製失敗，請手動複製';
+				return;
+			}
+			button.dataset.copied = '';
+			status.textContent = '已複製';
+			timer = window.setTimeout(reset, DONE_MS);
+		});
+
+		button.hidden = false;
+	}
+</script>
+
+<style>
+	.contact {
+		display: flex;
+		flex-direction: column;
+		gap: var(--contact-gap);
+		padding-top: var(--contact-padding-top);
+		border-top: var(--divider-width) solid var(--color-divider);
+		font-size: var(--text-body);
+		line-height: var(--leading-body);
+		color: var(--color-text);
+	}
+	.lead {
+		margin: 0;
+	}
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--contact-row-gap);
+	}
+	/* 地址太長時可以在任何位置換行，不撐破卡片。 */
+	.address {
+		min-width: 0;
+		overflow-wrap: anywhere;
+		font-weight: var(--weight-medium);
+		color: var(--color-heading);
+	}
+
+	/* 按鈕大小固定，兩個圖示切換時版面不會動。 */
+	.copy {
+		display: flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: var(--copy-button-size);
+		height: var(--copy-button-size);
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-pill);
+		background: transparent;
+		color: var(--color-text-muted);
+		cursor: pointer;
+	}
+	/* 上面的 display 會蓋掉瀏覽器對 hidden 的預設樣式，要自己補回來。 */
+	.copy[hidden] {
+		display: none;
+	}
+	/* 只在有滑鼠的裝置套用：觸控螢幕點過以後 hover 會黏著不放。 */
+	@media (hover: hover) {
+		.copy:hover {
+			background: var(--color-surface-tint);
+			color: var(--color-heading);
+		}
+	}
+	.copy:focus-visible {
+		outline: var(--focus-ring-width) solid var(--color-focus-ring);
+		outline-offset: var(--focus-ring-offset);
+	}
+	.copy[data-copied] {
+		color: var(--color-heading);
+	}
+	.icon {
+		width: var(--icon-size-small);
+		height: var(--icon-size-small);
+	}
+	.icon-done,
+	.copy[data-copied] .icon-copy {
+		display: none;
+	}
+	.copy[data-copied] .icon-done {
+		display: block;
+	}
+
+	.status {
+		font-size: var(--text-meta);
+		color: var(--color-text-muted);
+	}
+</style>

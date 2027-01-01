@@ -126,6 +126,13 @@
   --lightbox-max-zoom: 2;          /* 最多放大到原圖的幾倍 */
   --lightbox-duration: 200ms;      /* 開合過場 */
   --lightbox-scale-from: 0.96;     /* 開合時大圖的起始縮放 */
+
+  /* 關於頁的聯絡區（EmailContact） */
+  --contact-padding-top: 28px;     /* 分隔線到文案 */
+  --contact-gap: 4px;              /* 文案到地址那一列 */
+  --contact-row-gap: 8px;          /* 地址、複製按鈕、提示之間 */
+  --copy-button-size: 32px;        /* 複製按鈕（點擊範圍） */
+  --icon-size-small: 16px;         /* 複製按鈕裡的圖示 */
 }
 
 /* 手機 */
@@ -179,5 +186,7 @@
     --radius-block: 14px;
 
     --lightbox-padding: 12px;
+
+    --contact-padding-top: 22px;
   }
 }
