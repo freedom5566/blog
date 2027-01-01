@@ -80,6 +80,7 @@
 1. 維持純靜態輸出：不安裝 Astro 的 Cloudflare adapter，不啟用 SSR。
 2. `wrangler.jsonc` 沒有 `main`（維持只有靜態資源），除非正在實作下方「之後的功能」。`routes`、`workers_dev`、`preview_urls` 是綁網域用的，不要拿掉。`assets.not_found_handling` 是自訂 404 頁用的，也不要拿掉（見「自訂 404 頁」）。
 3. 密鑰一律放 Worker secret，不得寫入 repo。
+4. `public/_headers` 讓 `/_astro/*` 長期快取（`max-age=31556952, immutable`），不要拿掉。Cloudflare 預設是 `max-age=0, must-revalidate`，每次換頁都要先確認 CSS，手機版 Chrome 換頁時的上跳會停得更久（實測：加上前 150–250ms，加上後 33–50ms）。只能用在檔名帶 hash 的資源；`/images/*`、`/admin/*` 和 HTML 不要設，否則更新後讀者會看到舊的。在頁面頂端點連結時整頁上跳 109pt 是 iOS 版 Chrome 的行為，別的網站也會，不要為它改版面。
  
 ## 禁止事項（需要先問過站主）
  
