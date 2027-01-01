@@ -71,8 +71,10 @@ const { tags, current } = Astro.props;
 		height: var(--control-size);
 		translate: 0 -50%;
 	}
-	a.pill:hover {
-		background: var(--color-tag-hover-bg);
+	@media (hover: hover) {
+		a.pill:hover {
+			background: var(--color-tag-hover-bg);
+		}
 	}
 	a.pill[aria-current] {
 		color: var(--color-tag-current-text);

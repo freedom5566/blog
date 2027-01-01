@@ -65,8 +65,10 @@ const { prev, next } = Astro.props;
 		font-weight: var(--weight-bold);
 		color: var(--color-heading);
 	}
-	.item:hover .title {
-		text-decoration: underline;
+	@media (hover: hover) {
+		.item:hover .title {
+			text-decoration: underline;
+		}
 	}
 
 	@media (max-width: 640px) {

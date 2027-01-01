@@ -47,8 +47,10 @@
   text-decoration: underline var(--link-underline-width) var(--color-link-underline);
   text-underline-offset: var(--link-underline-offset);
 }
-.prose a:hover {
-  text-decoration-color: currentColor;
+@media (hover: hover) {
+  .prose a:hover {
+    text-decoration-color: currentColor;
+  }
 }
 .prose strong,
 .prose b {

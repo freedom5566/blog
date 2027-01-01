@@ -64,8 +64,10 @@ const { tags, currentSlug, labelledby } = Astro.props;
 		font-weight: var(--weight-regular);
 		color: var(--color-text-muted);
 	}
-	.chip:hover {
-		background: var(--color-tag-hover-bg);
+	@media (hover: hover) {
+		.chip:hover {
+			background: var(--color-tag-hover-bg);
+		}
 	}
 	.chip[aria-current],
 	.chip[aria-current] .count {

@@ -32,7 +32,9 @@ const posts = (await getPosts()).slice(0, LATEST_COUNT);
 		text-decoration: underline var(--link-underline-width) var(--color-link-underline);
 		text-underline-offset: var(--link-underline-offset);
 	}
-	.more:hover {
-		text-decoration-color: currentColor;
+	@media (hover: hover) {
+		.more:hover {
+			text-decoration-color: currentColor;
+		}
 	}
 </style>

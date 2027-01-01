@@ -142,10 +142,12 @@ const currentTagSlug = pathname.match(/^\/tags\/([^/]+)\//)?.[1];
 	.tags-button:has(+ .tag-popover:popover-open) .chevron {
 		rotate: 180deg;
 	}
-	.brand:hover,
-	.nav a:hover,
-	.tags-button:hover {
-		text-decoration: underline;
+	@media (hover: hover) {
+		.brand:hover,
+		.nav a:hover,
+		.tags-button:hover {
+			text-decoration: underline;
+		}
 	}
 
 	/*
