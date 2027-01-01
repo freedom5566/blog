@@ -142,6 +142,41 @@ paths:
 - mockup 在標籤頁上把導覽列的「標籤」加了底線；現有導覽列的其他連結沒有「目前頁」的樣式，所以這次沒有加。
 - 驗證方式：headless Chrome 實測（點開、Esc、點視窗外、鍵盤 Enter 與 Tab、拿掉 `@supports` 規則看後備定位、點膠囊跳頁、390px 手機選單、點擊範圍 44px）。Safari 與 Firefox 沒有實測。
 
+**關於頁的聯絡區（2027-01-01 站主定案並已實作上線，commit `90ea8a8`）**
+
+畫面：
+
+- 在關於頁內文下方、同一張白卡片裡：一條淡分隔線（`--color-divider`，跟文章頁開頭那條同一個 token）、一行文案、下一行是 email 地址，旁邊一個小的複製按鈕。
+- 文案目前是「歡迎聯絡我：」（站主改的；原本定的是「想聊聊，或發現文章哪裡寫錯了，歡迎寫信給我：」）。文案直接寫在元件裡，站主之後可能再改。
+- 地址在 `src/consts.ts` 的 `CONTACT_EMAIL`。不寫進 `content/pages/about.md`。
+- 地址是一般文字，可以手動選取。不做成連結、不用 `mailto:`（站主不要點了跳出郵件程式）。
+- 按鈕 32px 見方（`--copy-button-size`），圖示 16px（`--icon-size-small`），次要文字色；hover 是淺藍圓底（`--color-surface-tint`），focus-visible 用共用的外框 token。hover 包在 `@media (hover: hover)` 裡：觸控螢幕點過以後 hover 會黏著不放。
+- 其他 token：`--contact-padding-top`、`--contact-gap`、`--contact-row-gap`。沒有新增顏色。
+
+行為：
+
+- 點按鈕：地址寫進剪貼簿，圖示從「複製」換成「勾勾」2 秒再換回來；按鈕右邊的小字顯示「已複製」，那個區域是 `aria-live="polite"`。兩個圖示是 inline SVG，疊在固定大小的按鈕裡，切換時版面不動。
+- 複製失敗（瀏覽器拒絕，或不是 HTTPS／localhost 所以沒有 `navigator.clipboard`）：不顯示「已複製」，選取地址文字，小字顯示「複製失敗，請手動複製」，留到下次點擊。
+- 沒有 JavaScript 時按鈕沒有作用，所以按鈕預設 `hidden`，由 script 啟用後才顯示；地址本身永遠看得到。`.copy` 有設 `display`，所以另外寫了 `.copy[hidden] { display: none }`，不要拿掉。
+- 不用 Vue island、不裝套件，只有一小段原生 script。
+
+跟 Cloudflare 有關（不要改掉）：
+
+- Cloudflare 的 Email Address Obfuscation 可能會把 HTML 裡的 email 換成編碼過的內容，再用它自己的 script 還原。所以地址只放在文字節點，不放進任何 HTML 屬性（`data-*`、`aria-label`、`title` 都不要）；script 不 import 地址，點擊當下才讀畫面上那個元素的 `textContent`（trim 過）。
+- 複製前會檢查讀到的文字長得像 email；不像（例如還原 script 沒跑，畫面上是 `[email protected]`）就走「複製失敗」，不寫進剪貼簿。
+- 2027-01-01 部署後用 curl（瀏覽器的 User-Agent）看線上 `/about/` 的原始碼：地址是原樣的文字，沒有 `__cf_email__` 或 `email-protection`，也就是目前沒有被改寫。之後如果在 dashboard 開了這個功能，沒有 JavaScript 的讀者會看到 `[email protected]` 的連結。
+
+程式位置與插入方式：
+
+- 元件 `src/components/EmailContact.astro`，只在關於頁使用。
+- `src/layouts/BlogPost.astro` 在 `.prose` 後面、卡片裡有一個具名 slot `after-prose`；`src/pages/about.astro` 用 `<EmailContact slot="after-prose" />` 填進去。文章頁沒有填，輸出的 HTML 跟以前一樣。之後有別的東西要放在內文下方、卡片裡面，也用這個 slot，不要在 layout 裡加條件判斷。
+- 不把元件放進 `.prose`：`prose.css` 的全域規則會套到它身上。
+
+已知的情況與驗證：
+
+- 320px 寬時按鈕會折到地址的下一行（放不下同一列）；390px 是同一列。
+- 驗證方式：headless Chrome 對本機與線上各跑一次（滑鼠、Tab／Enter／Space、觸控、失敗路徑、沒有 JavaScript、390px 與 320px、其他頁面沒有聯絡區），都通過。Safari、Firefox 與實體手機沒有實測。
+
 **Mockup：** https://claude.ai/artifact/9SBGYpSdHmEiTu2TR6tY7x （首頁、文章頁，各有桌機與手機版）。靜態匯出版放在 repo 的 `docs/ui/mockups/`，說明在 `docs/ui/README.md`，VS Code 那邊的 Claude 看的是這一份。
  
 **雲（2026-12-25）：** 試過「加強暈染」與「蓬鬆積雲」兩個版本，站主決定先維持現狀，不改。
