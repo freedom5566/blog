@@ -14,6 +14,7 @@ export const TAGS = [
 	{ name: 'AI', slug: 'ai' },
 	{ name: '心情分享', slug: 'mood' },
 	{ name: '面試', slug: 'interview' },
+	{ name: '運動', slug: 'sports' },
 ] as const;
 
 const slugByName = new Map<string, string>(TAGS.map(({ name, slug }) => [name, slug]));
